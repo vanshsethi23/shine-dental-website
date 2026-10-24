@@ -1,0 +1,21 @@
+---
+/** Fixed bottom bar on phones: Call, WhatsApp, Directions. Body padding keeps it off content. */
+import Icon from './Icon.astro';
+import { clinic, primaryPhone, telHref, waHref } from '../data/clinic';
+---
+<nav class="action-bar" aria-label="Contact the clinic" data-action-bar>
+  <a class="btn" href={telHref(primaryPhone)} data-ev="click_call"><Icon name="phone" size={20} />Call</a>
+  <a class="btn btn--secondary" href={waHref()} target="_blank" rel="noopener" data-ev="click_whatsapp"><Icon brand name="whatsapp" size={20} />WhatsApp<span class="sr-only"> (opens WhatsApp)</span></a>
+  <a class="btn btn--secondary" href={clinic.google.directionsUrl} target="_blank" rel="noopener" data-ev="click_directions"><Icon name="map-pin" size={20} />Directions<span class="sr-only"> (opens Google Maps directions)</span></a>
+</nav>
+
+<script>
+  // Slide the bar away while a form field has focus (the on-screen keyboard is up),
+  // so it never sits over the field being typed in or the submit button.
+  const bar = document.querySelector<HTMLElement>('[data-action-bar]');
+  if (bar) {
+    const isField = (el: EventTarget | null) => el instanceof HTMLElement && el.matches('input:not([type=checkbox]):not([type=radio]), select, textarea');
+    document.addEventListener('focusin', (e) => { if (isField(e.target)) bar.classList.add('is-hidden'); });
+    document.addEventListener('focusout', (e) => { if (isField(e.target)) bar.classList.remove('is-hidden'); });
+  }
+</script>

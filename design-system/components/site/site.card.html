@@ -1,0 +1,31 @@
+<!-- @dsCard group="Components" viewport="700x400" name="Site chrome" subtitle="Logo, SiteHeader, Hero, CTABand, Testimonial, MediaPlaceholder" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css"><script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script><script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script><script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script><script src="../../_ds_bundle.js"></script><style>html,body{margin:0}body{padding:20px 24px;background:var(--surface-page)}.lab{font-family:var(--font-display);font-weight:600;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);margin-bottom:9px}.grp{display:flex;flex-wrap:wrap;gap:12px;align-items:center}</style></head><body><div id="root"></div><script type="text/babel">
+const { Logo, SiteHeader, Hero, CTABand, Testimonial, MediaPlaceholder, Icon } = window.ShineDentalDesignSystem_e420c1;
+
+function Demo(){
+  const [page,setPage]=React.useState('home');
+  return <div style={{display:'grid',gap:18}}>
+    <div style={{border:'1px solid var(--line-soft)',borderRadius:'var(--radius-md)',overflow:'hidden'}}>
+      <div style={{width:1280,transform:'scale(.51)',transformOrigin:'top left',height:72}}>
+        <SiteHeader items={[{id:'home',label:'Home'},{id:'treatments',label:'Treatments'},{id:'about',label:'About'},{id:'contact',label:'Contact'}]} active={page} onNavigate={setPage} logoSrc="../../assets/logo-badge.png"/>
+      </div>
+    </div>
+    <div style={{display:'grid',gridTemplateColumns:'1.1fr 1fr',gap:18,alignItems:'start'}}>
+      <div style={{display:'grid',gap:14}}>
+        <Logo size={48} src="../../assets/logo-badge.png"/>
+        <div style={{background:'var(--root-navy)',padding:14,borderRadius:'var(--radius-md)'}}>
+          <Logo size={44} onDark tagline src="../../assets/logo-badge.png"/>
+        </div>
+        <MediaPlaceholder ratio="16 / 6" caption="Reception, shot wide and tidy — cool-neutral white balance"/>
+      </div>
+      <Testimonial quote="Placeholder — replace with a real, attributed patient review." name="Patient name" detail="Dental Implants · March 2024"/>
+    </div>
+    <div style={{borderRadius:'var(--radius-md)',overflow:'hidden'}}>
+      <div style={{width:1280,transform:'scale(.51)',transformOrigin:'top left',height:118}}>
+        <CTABand eyebrow="Ready when you are" title="Book your first consultation" intro="Tell us what you would like to be seen for and we will confirm a slot the same day." action={{label:'Book an appointment'}} secondary={{label:'Call the clinic'}}/>
+      </div>
+    </div>
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script></body></html>

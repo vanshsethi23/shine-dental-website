@@ -1,0 +1,435 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import FaqList from '../components/FaqList.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import EmailText from '../components/EmailText.astro';
+import AddressText from '../components/AddressText.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import { clinic, telHref, waHref, waBase, mailHref } from '../data/clinic';
+import { treatments } from '../data/treatments';
+import { faqs } from '../data/faqs';
+import { hoursRows, sessionRange, openDaysLong, closedDaysLong } from '../lib/hours';
+import { FORM_ENDPOINT } from '../lib/env';
+import { faqPage } from '../lib/jsonld';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }];
+const [morning, evening] = clinic.hours.sessions;
+const hasEndpoint = FORM_ENDPOINT !== '';
+const noJsAction = hasEndpoint ? FORM_ENDPOINT : `mailto:${clinic.email}?subject=${encodeURIComponent('Appointment request')}`;
+---
+<BaseLayout
+  title={`Contact Us | Dentist in Lajpat Nagar 1, New Delhi | ${clinic.shortName}`}
+  description={`Contact ${clinic.name}, ${clinic.address.full}. Call, WhatsApp or book online. Open ${openDaysLong}, near Lajpat Nagar and Vinobapuri Metro.`}
+  crumbs={crumbs}
+  jsonLd={[faqPage(faqs)]}
+>
+  <PageHead crumbs={crumbs} eyebrow="Contact us" title="We Are Here, and We Are Ready for You"
+    intro={`Reaching ${clinic.name} in Lajpat Nagar 1, New Delhi, is the first step towards the smile you deserve. Book a consultation, ask a question, or simply come in and meet the team. We welcome every enquiry with the same warmth we extend to every patient.`}>
+    <div class="btn-row" style="margin-top:var(--space-2)">
+      <a class="btn btn--lg" href={waHref()} target="_blank" rel="noopener" data-ev="click_whatsapp"><Icon brand name="whatsapp" size={20} />WhatsApp us<span class="sr-only"> (opens WhatsApp)</span></a>
+      <a class="btn btn--lg btn--secondary tnum" href={telHref(clinic.phones[0])} data-ev="click_call"><Icon name="phone" size={20} />Call now<span class="sr-only"> {clinic.phones[0].display}</span></a>
+    </div>
+  </PageHead>
+
+  <section class="section" aria-labelledby="touch-title">
+    <div class="container">
+      <div class="touch">
+        <div class="section-heading">
+          <span class="eyebrow">Get in touch</span>
+          <h2 id="touch-title">A Conversation is Where Care Begins</h2>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <div class="prose touch__copy">
+          <p>Every smile journey starts simply, with a conversation. Whether you are booking your first appointment, looking for a second opinion, asking about a specific treatment, or trying to work out which of our specialists is right for you, our team is here to help. No rush, no pressure, no clinical jargon.</p>
+          <p>At {clinic.name}, patient communication is taken as seriously as patient treatment. We aim never to keep you waiting for an answer, pass you endlessly between people, or make you feel like just another booking on the calendar. When you reach out, a real person responds, with patience, warmth and the genuine intention to find the right answer for you.</p>
+          <p>As a trusted dental clinic in Lajpat Nagar, New Delhi, we make it easy to connect: by phone, by WhatsApp, or simply by walking through our door. Whichever way works for you, works for us.</p>
+        </div>
+      </div>
+
+      <ul class="contact-cards" role="list">
+        <li class="card contact-card">
+          <span class="contact-card__icon" aria-hidden="true"><Icon name="map-pin" size={24} /></span>
+          <span class="eyebrow">Our address</span>
+          <h3 class="contact-card__title">{clinic.name}</h3>
+          <p class="contact-card__text"><AddressText /></p>
+          <a class="link-arrow contact-card__link" href={clinic.google.directionsUrl} target="_blank" rel="noopener" data-ev="click_directions">Get directions <Icon name="arrow-right" size={16} /><span class="sr-only"> (opens Google Maps)</span></a>
+        </li>
+        <li class="card contact-card">
+          <span class="contact-card__icon" aria-hidden="true"><Icon name="phone" size={24} /></span>
+          <span class="eyebrow">Call &amp; WhatsApp</span>
+          <h3 class="contact-card__title">Speak with Our Team</h3>
+          <p class="contact-card__text">For appointments, treatment queries or general enquiries, our front desk is ready to help.</p>
+          <p class="contact-card__lines">
+            {clinic.phones.map((p) => <a class="tnum" href={telHref(p)} data-ev="click_call"><Icon name="phone" size={16} /><span class="sr-only">Call </span>{p.display}</a>)}
+            <a href={`mailto:${clinic.email}`}><Icon name="mail" size={16} /><span class="contact-card__email"><EmailText /></span></a>
+          </p>
+          <a class="link-arrow contact-card__link" href={waHref()} target="_blank" rel="noopener" data-ev="click_whatsapp">WhatsApp us <Icon name="arrow-right" size={16} /><span class="sr-only"> (opens WhatsApp)</span></a>
+        </li>
+        <li class="card contact-card">
+          <span class="contact-card__icon" aria-hidden="true"><Icon name="clock" size={24} /></span>
+          <span class="eyebrow">Clinic hours</span>
+          <h3 class="contact-card__title">When We're Here</h3>
+          <p class="contact-card__text">We are open six days a week, including Saturdays, to fit appointments around your schedule.</p>
+          <dl class="hours-list contact-card__hours">
+            {hoursRows.map((r) => (<div><dt>{r.days}</dt>{r.times.map((x) => <dd>{x}</dd>)}</div>))}
+          </dl>
+          <a class="link-arrow contact-card__link" href="#book">Book a slot <Icon name="arrow-right" size={16} /></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-label="Appointment form">
+    <div class="container book-wrap">
+      <div class="card form-card" id="book">
+        <div class="stack" style="gap:var(--space-3);margin-bottom:var(--space-6)">
+          <h2 id="book-title">Let's Start Your Smile Journey With Us.</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <p class="muted">Booking your next visit is simple. Fill out the form below and we'll confirm your appointment shortly.</p>
+        </div>
+
+        <noscript>
+          <div class="noscript-note stack" style="gap:var(--space-2);margin-bottom:var(--space-5)">
+            <p><strong>Prefer to call or email?</strong> The form below sends {hasEndpoint ? 'your request to the clinic' : 'an email from your own email app'}. You can also email <a href={`mailto:${clinic.email}`}>{clinic.email}</a> or call:</p>
+            <p class="tnum">{clinic.phones.map((p, i) => <>{i > 0 && ' or '}<a href={telHref(p)}>{p.display}</a></>)}</p>
+          </div>
+        </noscript>
+
+        <div class="error-summary" tabindex="-1" aria-labelledby="error-summary-title" data-error-summary hidden>
+          <h2 id="error-summary-title">Please check the form</h2>
+          <ul data-error-list></ul>
+        </div>
+
+        <form class="form" id="booking-form" action={noJsAction} method="post" enctype={hasEndpoint ? undefined : 'text/plain'}
+          data-endpoint={FORM_ENDPOINT} data-wa={waBase} data-clinic={clinic.shortName} data-email={clinic.email}
+          data-open-days={openDaysLong} data-closed-days={closedDaysLong}
+          aria-labelledby="book-title" style="margin-top:var(--space-5)">
+
+          <div class="field">
+            <label class="field__label" for="f-name">Full name <span class="field__req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+            <input class="input" id="f-name" name="name" type="text" autocomplete="name" required maxlength="80" aria-describedby="f-name-error" />
+            <p class="field__error" id="f-name-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="f-mobile">Mobile number <span class="field__req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+            <input class="input" id="f-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" required maxlength="18"
+              pattern="^(\+?91[\s\-]?|0)?[6-9][0-9\s\-]{9,12}$" aria-describedby="f-mobile-hint f-mobile-error" />
+            <p class="field__hint" id="f-mobile-hint">A 10-digit Indian mobile number, with or without +91. We only use it to confirm your slot.</p>
+            <p class="field__error" id="f-mobile-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="f-treatment">Treatment</label>
+            <span class="select-wrap">
+              <select class="select" id="f-treatment" name="treatment">
+                <option value="Not sure yet">Not sure yet</option>
+                {treatments.map((t) => <option value={t.name} data-slug={t.slug}>{t.name}</option>)}
+              </select>
+              <Icon name="chevron-down" size={18} />
+            </span>
+          </div>
+
+          <div class="form__grid-2">
+            <div class="field">
+              <label class="field__label" for="f-date">Preferred day</label>
+              <input class="input" id="f-date" name="date" type="date" aria-describedby="f-date-hint f-date-error" />
+              <p class="field__hint" id="f-date-hint">{openDaysLong}. We are closed on {closedDaysLong}s.</p>
+              <p class="field__error" id="f-date-error" hidden></p>
+            </div>
+            <fieldset class="field">
+              <legend>Preferred time</legend>
+              <div class="choice-row" style="flex-direction:column;gap:0">
+                <label class="choice choice--radio"><input type="radio" name="time" value={`Morning (${sessionRange(morning)})`} /><span class="choice__box" aria-hidden="true"></span><span class="choice__text">Morning <span class="muted tnum">{sessionRange(morning)}</span></span></label>
+                <label class="choice choice--radio"><input type="radio" name="time" value={`Evening (${sessionRange(evening)})`} /><span class="choice__box" aria-hidden="true"></span><span class="choice__text">Evening <span class="muted tnum">{sessionRange(evening)}</span></span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <fieldset class="field">
+            <legend>Have you visited us before?</legend>
+            <div class="choice-row">
+              <label class="choice choice--radio"><input type="radio" name="visit" value="First visit" /><span class="choice__box" aria-hidden="true"></span><span class="choice__text">First visit</span></label>
+              <label class="choice choice--radio"><input type="radio" name="visit" value="Returning patient" /><span class="choice__box" aria-hidden="true"></span><span class="choice__text">Returning patient</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="field__label" for="f-message">What would you like to be seen for? <span class="muted" style="font-weight:400">(optional)</span></label>
+            <textarea class="textarea" id="f-message" name="message" rows="4" maxlength="500" aria-describedby="f-message-hint"></textarea>
+            <p class="field__hint" id="f-message-hint">A short description is enough. Up to 500 characters. Please do not include detailed medical records.</p>
+            <span class="counter" aria-hidden="true" data-counter hidden>0 / 500</span>
+          </div>
+
+          <div class="field">
+            <label class="choice choice--check">
+              <input type="checkbox" id="f-consent" name="consent" value="yes" required aria-describedby="f-consent-error" />
+              <span class="choice__box" aria-hidden="true"><Icon name="check" size={14} /></span>
+              <span class="choice__text">I agree to {clinic.shortName} using these details to contact me about my appointment. See our <a href="/privacy/">privacy notice</a>. <span class="field__req" aria-hidden="true">*</span><span class="sr-only">(required)</span></span>
+            </label>
+            <p class="field__error" id="f-consent-error" hidden></p>
+          </div>
+
+          <div class="form__actions">
+            {hasEndpoint ? (
+              <>
+                <button class="btn btn--lg" type="submit" name="via" value="endpoint"><Icon name="send" size={20} />Request appointment</button>
+                <button class="btn btn--lg btn--secondary" type="submit" name="via" value="whatsapp" data-js-only hidden><Icon brand name="whatsapp" size={20} />Send on WhatsApp</button>
+              </>
+            ) : (
+              <>
+                <button class="btn btn--lg" type="submit" name="via" value="whatsapp" data-js-only hidden><Icon brand name="whatsapp" size={20} />Send on WhatsApp</button>
+                <button class="btn btn--lg btn--secondary" type="submit" name="via" value="email" data-email-btn><Icon name="mail" size={20} />Send by email</button>
+              </>
+            )}
+          </div>
+          <p class="form__note" data-form-note>{hasEndpoint ? 'We will confirm your slot by phone or WhatsApp.' : 'WhatsApp opens with your details filled in. Press send there and we will confirm your slot.'}</p>
+          <p class="field__error" role="alert" data-send-error hidden></p>
+        </form>
+
+        <div class="confirm" tabindex="-1" data-confirm hidden>
+          <h2><Icon name="check" size={24} /><span data-confirm-title>Thank you. We have your request.</span></h2>
+          <p data-confirm-text>We will call or message you shortly to confirm your appointment.</p>
+          <p class="muted" style="font-size:15px">Need to change something? Call <a class="tnum" href={telHref(clinic.phones[0])} data-ev="click_call">{clinic.phones[0].display}</a>.</p>
+          <div class="send-choices" data-email-choices hidden>
+            <a class="btn" href="#" target="_blank" rel="noopener" data-gmail><Icon name="mail" size={18} />Open in Gmail<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="btn btn--secondary" href="#" data-mailto><Icon name="mail" size={18} />Open in my email app</a>
+            <button class="btn btn--secondary" type="button" data-copy><Icon name="copy" size={18} /><span data-copy-label>Copy details</span></button>
+          </div>
+          <p class="muted" style="font-size:15px" data-email-to hidden>Send to <a href={`mailto:${clinic.email}`}><EmailText /></a></p>
+          <button class="btn btn--secondary" type="button" data-edit hidden>Edit my details</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section" id="visit" aria-labelledby="visit-title">
+    <div class="container">
+      <div class="split visit" style="align-items:start">
+        <div class="stack">
+          <div class="section-heading">
+            <span class="eyebrow">Plan your visit</span>
+            <h2 id="visit-title">Conveniently Located in the Heart of South Delhi</h2>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <div class="prose">
+            <p>{clinic.name} is at <AddressText />, in one of South Delhi's most well-connected neighbourhoods. Whether you travel by Metro, car, auto-rickshaw or on foot, reaching our dental clinic in Lajpat Nagar is straightforward and stress-free.</p>
+            <p>We are a local dental clinic for patients from {clinic.nearbyLocalities.slice(1, 6).join(', ')} and across South and Central Delhi. The clinic is designed to make your visit as comfortable as possible from the moment you step in: a calm environment, a warm reception, and a team that is genuinely glad you are here.</p>
+            <p>If you need help with directions, parking or accessibility, our team is happy to assist. Simply call or WhatsApp us before your visit and we will take care of the rest.</p>
+          </div>
+        </div>
+        <MapEmbed ratio="4 / 3" />
+      </div>
+
+      <ul class="visit-grid" role="list">
+        <li class="visit-item">
+          <span class="contact-card__icon" aria-hidden="true"><Icon name="train-front" size={22} /></span>
+          <h3>By Metro: Lajpat Nagar / Vinobapuri</h3>
+          <p>Pink Line. About 5 to 8 minutes on foot from the station.</p>
+        </li>
+        <li class="visit-item">
+          <span class="contact-card__icon" aria-hidden="true"><Icon name="car" size={22} /></span>
+          <h3>By car or auto-rickshaw</h3>
+          <p>Street parking nearby. Easy to reach from Ring Road and Mathura Road.</p>
+        </li>
+        <li class="visit-item">
+          <span class="contact-card__icon" aria-hidden="true"><Icon name="map-pinned" size={22} /></span>
+          <h3>Nearby localities we serve</h3>
+          <p>{clinic.nearbyLocalities.slice(1).join(' · ')}</p>
+        </li>
+        <li class="visit-item">
+          <span class="contact-card__icon" aria-hidden="true"><Icon name="accessibility" size={22} /></span>
+          <h3>Accessibility</h3>
+          <p>The clinic is in a basement. Please call ahead and our team will make the arrangements you need.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="faq" aria-labelledby="faq-title">
+    <div class="container text-col" style="margin-inline:auto">
+      <SectionHeading id="faq-title" eyebrow="Questions" title="Frequently Asked Questions" intro="If you have any questions, you can check our frequently asked questions." />
+      <div style="margin-top:var(--space-6)"><FaqList items={faqs} /></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#booking-form');
+  if (form) {
+    form.noValidate = true;
+    const $ = <T extends Element = HTMLElement>(sel: string) => form.querySelector<T>(sel);
+    const summary = document.querySelector<HTMLElement>('[data-error-summary]')!;
+    const summaryList = document.querySelector<HTMLElement>('[data-error-list]')!;
+    const confirmBox = document.querySelector<HTMLElement>('[data-confirm]')!;
+    const sendError = $('[data-send-error]')!;
+    const endpoint = () => form.dataset.endpoint || '';
+    const track = (name: string) => document.dispatchEvent(new CustomEvent('shine:track', { detail: { name } }));
+
+    form.querySelectorAll<HTMLElement>('[data-js-only]').forEach((el) => (el.hidden = false));
+
+    // Earliest bookable day is today in Asia/Kolkata.
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+    const dateInput = $<HTMLInputElement>('#f-date')!;
+    dateInput.min = today;
+
+    // Preselect a treatment from ?treatment=<slug>.
+    const slug = new URLSearchParams(location.search).get('treatment');
+    if (slug) {
+      const opt = form.querySelector<HTMLOptionElement>(`option[data-slug="${CSS.escape(slug)}"]`);
+      if (opt) opt.selected = true;
+    }
+
+    const msg = $<HTMLTextAreaElement>('#f-message')!;
+    const counter = $('[data-counter]')!;
+    counter.hidden = false;
+    const count = () => (counter.textContent = `${msg.value.length} / 500`);
+    msg.addEventListener('input', count);
+    count();
+
+    const normaliseMobile = (v: string) => v.replace(/[\s\-()]/g, '');
+    const validMobile = (v: string) => /^(?:\+?91|0)?[6-9]\d{9}$/.test(normaliseMobile(v));
+
+    type Check = { el: HTMLInputElement; errorId: string; test: () => string };
+    const checks: Check[] = [
+      { el: $<HTMLInputElement>('#f-name')!, errorId: 'f-name-error', test: () => ($<HTMLInputElement>('#f-name')!.value.trim().length < 2 ? 'Enter your full name.' : '') },
+      { el: $<HTMLInputElement>('#f-mobile')!, errorId: 'f-mobile-error', test: () => {
+        const v = $<HTMLInputElement>('#f-mobile')!.value.trim();
+        if (!v) return 'Enter your mobile number.';
+        return validMobile(v) ? '' : 'Enter a 10-digit Indian mobile number, for example 98765 43210 or +91 98765 43210.';
+      } },
+      { el: dateInput, errorId: 'f-date-error', test: () => {
+        const v = dateInput.value;
+        if (!v) return '';
+        if (v < today) return 'Choose today or a later date.';
+        if (new Date(v + 'T00:00:00Z').getUTCDay() === 0) return `Sorry, we are closed on ${form.dataset.closedDays}s. Please choose a day from ${form.dataset.openDays}.`;
+        return '';
+      } },
+      { el: $<HTMLInputElement>('#f-consent')!, errorId: 'f-consent-error', test: () => ($<HTMLInputElement>('#f-consent')!.checked ? '' : 'Tick the box to agree so we can contact you about your appointment.') },
+    ];
+
+    const show = (c: Check, message: string) => {
+      const err = document.getElementById(c.errorId)!;
+      err.textContent = message;
+      err.hidden = !message;
+      if (message) c.el.setAttribute('aria-invalid', 'true');
+      else c.el.removeAttribute('aria-invalid');
+    };
+    // Validate on blur once a field has been touched; re-check on input after an error.
+    checks.forEach((c) => {
+      c.el.addEventListener('blur', () => { if (c.el.type !== 'checkbox' && (c.el.value || c.el.hasAttribute('aria-invalid'))) show(c, c.test()); });
+      c.el.addEventListener(c.el.type === 'checkbox' || c.el.type === 'date' ? 'change' : 'input', () => { if (c.el.hasAttribute('aria-invalid')) show(c, c.test()); });
+    });
+
+    const validate = () => {
+      const failed: { c: Check; m: string }[] = [];
+      checks.forEach((c) => { const m = c.test(); show(c, m); if (m) failed.push({ c, m }); });
+      summaryList.replaceChildren(...failed.map(({ c, m }) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = '#' + c.el.id;
+        a.textContent = m;
+        a.addEventListener('click', (e) => { e.preventDefault(); c.el.focus(); });
+        li.append(a);
+        return li;
+      }));
+      summary.hidden = failed.length === 0;
+      if (failed.length) failed[0].c.el.focus();
+      return failed.length === 0;
+    };
+
+    const value = (name: string) => {
+      const el = form.elements.namedItem(name);
+      if (el instanceof RadioNodeList) return el.value;
+      return el && 'value' in el ? String((el as HTMLInputElement).value).trim() : '';
+    };
+    const prettyDate = (v: string) => v ? new Date(v + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
+    const summaryText = () => [
+      `Hello ${form.dataset.clinic}, I would like to book an appointment.`,
+      `Name: ${value('name')}`,
+      `Mobile: ${value('mobile')}`,
+      `Treatment: ${value('treatment') || 'Not sure yet'}`,
+      value('date') && `Preferred day: ${prettyDate(value('date'))}`,
+      value('time') && `Preferred time: ${value('time')}`,
+      value('visit') && `Visit: ${value('visit')}`,
+      value('message') && `Details: ${value('message')}`,
+    ].filter(Boolean).join('\n');
+
+    const confirm = (title: string, text: string, editable: boolean) => {
+      document.querySelector('[data-confirm-title]')!.textContent = title;
+      document.querySelector('[data-confirm-text]')!.textContent = text;
+      document.querySelector<HTMLElement>('[data-edit]')!.hidden = !editable;
+      if (!title.startsWith('Your email')) {
+        document.querySelector<HTMLElement>('[data-email-choices]')!.hidden = true;
+        document.querySelector<HTMLElement>('[data-email-to]')!.hidden = true;
+      }
+      form.hidden = true;
+      summary.hidden = true;
+      confirmBox.hidden = false;
+      confirmBox.focus();
+    };
+    document.querySelector('[data-edit]')!.addEventListener('click', () => {
+      confirmBox.hidden = true;
+      form.hidden = false;
+      $<HTMLInputElement>('#f-name')!.focus();
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      sendError.hidden = true;
+      if (!validate()) return;
+      const via = ((e as SubmitEvent).submitter as HTMLButtonElement | null)?.value || (endpoint() ? 'endpoint' : 'whatsapp');
+
+      if (via === 'whatsapp') {
+        const url = `${form.dataset.wa}?text=${encodeURIComponent(summaryText())}`;
+        form.dataset.lastWhatsappUrl = url;
+        track('book_whatsapp');
+        window.open(url, '_blank', 'noopener');
+        confirm('Almost done: send the message in WhatsApp.', 'WhatsApp has opened with your details filled in. Press send there and we will confirm your slot. If it did not open, call us using the number below.', true);
+        return;
+      }
+      if (via === 'email') {
+        track('book_submit');
+        // Not every computer has an email app set up, so offer explicit choices
+        // instead of silently relying on mailto:.
+        const subject = 'Appointment request';
+        const body = summaryText();
+        const to = form.dataset.email || '';
+        const box = document.querySelector<HTMLElement>('[data-email-choices]')!;
+        box.querySelector<HTMLAnchorElement>('[data-gmail]')!.href =
+          `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        box.querySelector<HTMLAnchorElement>('[data-mailto]')!.href =
+          `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const copyBtn = box.querySelector<HTMLButtonElement>('[data-copy]')!;
+        copyBtn.onclick = async () => {
+          const label = copyBtn.querySelector('[data-copy-label]')!;
+          try { await navigator.clipboard.writeText(`To: ${to}\nSubject: ${subject}\n\n${body}`); label.textContent = 'Copied'; }
+          catch { label.textContent = 'Copy not available'; }
+          setTimeout(() => (label.textContent = 'Copy details'), 2500);
+        };
+        box.hidden = false;
+        document.querySelector<HTMLElement>('[data-email-to]')!.hidden = false;
+        confirm('Your email is ready to send.', 'Choose how you would like to send it. Your details are already filled in; just press send and we will confirm your slot.', true);
+        return;
+      }
+      const btn = (e as SubmitEvent).submitter as HTMLButtonElement | null;
+      if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
+      try {
+        const data = new FormData(form);
+        data.set('mobile', normaliseMobile(value('mobile')));
+        const res = await fetch(endpoint(), { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        track('book_submit');
+        confirm('Thank you. We have your request.', 'We will call or message you shortly to confirm your appointment.', false);
+      } catch {
+        sendError.textContent = 'Sorry, your request could not be sent. Please try again, use "Send on WhatsApp", or call us.';
+        sendError.hidden = false;
+      } finally {
+        if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
+      }
+    });
+  }
+</script>

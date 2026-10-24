@@ -1,0 +1,66 @@
+:root{
+  /* ---- Base palette: sampled from the logo, per the colour sheet ---- */
+  --shine-blue:#004AAD;        /* Pantone 2935 C — primary */
+  --signal-yellow:#FFF200;     /* Pantone Yellow C — accent only */
+  --root-navy:#07306E;         /* long-form text */
+  --enamel-white:#FFFFFF;      /* dominant surface */
+  --clinical-grey:#5B6B84;     /* captions, labels, timings */
+  --cool-paper:#F1F5FA;        /* cards, bands, form fields */
+
+  /* ---- Derived blues (interaction + tint steps, kept inside the blue family) ---- */
+  --shine-blue-hover:#003D8F;
+  --shine-blue-press:#00306F;
+  --root-navy-deep:#052452;
+  --blue-tint-1:#EDF3FC;
+  --blue-tint-2:#D6E4F7;
+  --blue-tint-3:#A9C6EC;
+
+  /* ---- Lines ---- */
+  --line-soft:#E2EAF4;
+  --line:#CFDCEC;
+  --line-strong:#A9C6EC;
+
+  /* ---- Semantic status (extension — not in the supplied pack) ---- */
+  --status-success:#17795C;
+  --status-success-bg:#E7F4EF;
+  --status-caution:#9A6100;
+  --status-caution-bg:#FDF3E0;
+  --status-danger:#B4322A;
+  --status-danger-bg:#FBECEA;
+
+  /* ---- Semantic aliases: use these in components ---- */
+  --text-heading:var(--root-navy);
+  --text-body:var(--root-navy);
+  --text-muted:var(--clinical-grey);
+  --text-on-blue:var(--enamel-white);
+  --text-on-yellow:var(--root-navy);
+  --text-link:var(--shine-blue);
+  --text-link-hover:var(--shine-blue-hover);
+
+  --surface-page:var(--enamel-white);
+  --surface-card:var(--enamel-white);
+  --surface-sunken:var(--cool-paper);
+  --surface-tint:var(--blue-tint-1);
+  --surface-brand:var(--shine-blue);
+  --surface-brand-deep:var(--root-navy);
+  --surface-accent:var(--signal-yellow);
+
+  --border-card:var(--line-soft);
+  --border-field:var(--line);
+  --border-focus:var(--shine-blue);
+
+  --action-primary-bg:var(--shine-blue);
+  --action-primary-bg-hover:var(--shine-blue-hover);
+  --action-primary-bg-press:var(--shine-blue-press);
+  --action-primary-fg:var(--enamel-white);
+  --action-secondary-fg:var(--shine-blue);
+  --action-secondary-border:var(--line-strong);
+  --action-disabled-bg:var(--blue-tint-2);
+  --action-disabled-fg:#8FA3BE;
+
+  --focus-ring:0 0 0 3px rgba(0,74,173,.28); /* @kind shadow */
+
+  /* Retired: the green→blue canvas the logo was exported on. Documented so it
+     is recognised and refused, never applied. */
+  --retired-export-gradient:linear-gradient(90deg,#A0E38D,#497EC9); /* @kind other */
+}

@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import CTABand from '../components/CTABand.astro';
+import PatientStories from '../components/PatientStories.astro';
+import { clinic } from '../data/clinic';
+import { results } from '../data/results';
+import { treatmentBySlug } from '../data/treatments';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Results', path: '/results/' }];
+const filters = [...new Set(results.map((r) => r.treatmentSlug))].map((slug) => ({ slug, name: treatmentBySlug(slug)?.name ?? slug }));
+---
+<BaseLayout
+  title={`Before and After Dental Treatment Results | ${clinic.shortName}, New Delhi`}
+  description={`Treatment results from ${clinic.name}, Lajpat Nagar 1, New Delhi: crowns, bridges, dental implants and full mouth rehabilitation, before and after.`}
+  crumbs={crumbs}
+>
+  <PageHead crumbs={crumbs} eyebrow="Before and after" title="Treatment Results" intro="Real results from patients treated at our clinic, photographed before and after their treatment." />
+  <section class="section" aria-label="Before and after cases">
+    <div class="container">
+      <div class="chips js-only" role="group" aria-label="Filter results by treatment" data-chips>
+        <button class="chip" type="button" aria-pressed="true" data-chip="all">All treatments</button>
+        {filters.map((f) => <button class="chip" type="button" aria-pressed="false" data-chip={f.slug}>{f.name}</button>)}
+      </div>
+      <p class="sr-only" aria-live="polite" data-chip-status></p>
+      <p class="ba__hint js-only" style="margin-bottom:var(--space-5)">Drag the handle, or use the arrow keys, to compare before and after.</p>
+      <!-- Stacking cards (inspired by Skiper UI "Skiper16" StickyCard_001, rebuilt in CSS + a few lines of JS):
+           each card sticks below the header and scales back slightly as the next one slides over it. -->
+      <ol class="cardstack" role="list" data-results data-stack>
+        {results.map((r, i) => (
+          <li class="cardstack__item" style={`--i:${i}`} data-result={r.treatmentSlug}>
+            <div class="cardstack__card" data-stack-card>
+              <span class="cardstack__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <BeforeAfter item={r} headingLevel="h2" sizes="(min-width: 860px) 760px, 92vw" />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <PatientStories />
+  <CTABand />
+</BaseLayout>
+
+<script>
+  const chips = document.querySelector<HTMLElement>('[data-chips]');
+  const status = document.querySelector<HTMLElement>('[data-chip-status]');
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-result]'));
+  if (chips && status) {
+    chips.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-chip]');
+      if (!btn) return;
+      const key = btn.dataset.chip;
+      chips.querySelectorAll('[data-chip]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      let shown = 0;
+      items.forEach((li) => { const on = key === 'all' || li.dataset.result === key; li.hidden = !on; if (on) shown++; });
+      status.textContent = `${shown} ${shown === 1 ? 'case' : 'cases'} shown`;
+      window.dispatchEvent(new Event('scroll'));
+    });
+    // Arriving from a treatment page: /results/?treatment=<slug> pre-filters the list.
+    const pre = new URLSearchParams(location.search).get('treatment');
+    const preBtn = pre && chips.querySelector<HTMLButtonElement>(`[data-chip="${CSS.escape(pre)}"]`);
+    if (preBtn) preBtn.click();
+  }
+
+  // Card stack: scale each stuck card down as later cards slide over it.
+  const stack = document.querySelector<HTMLElement>('[data-stack]');
+  if (stack && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const cards = Array.from(stack.querySelectorAll<HTMLElement>('[data-stack-card]')).filter((c) => c.offsetParent);
+      const rects = cards.map((c) => c.getBoundingClientRect());
+      cards.forEach((card, i) => {
+        let depth = 0;
+        for (let j = i + 1; j < cards.length && j <= i + 4; j++) {
+          depth += Math.min(1, Math.max(0, (rects[i].bottom - rects[j].top) / rects[i].height));
+        }
+        card.style.setProperty('--depth', depth.toFixed(3));
+      });
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+    update();
+  }
+</script>

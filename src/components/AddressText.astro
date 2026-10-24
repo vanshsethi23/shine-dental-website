@@ -1,0 +1,6 @@
+---
+/** The clinic address; "I-9," never splits at its hyphen. */
+import { clinic } from '../data/clinic';
+const [first, ...rest] = clinic.address.full.split(', ');
+---
+<span class="nobreak">{first},</span> {rest.join(', ')}

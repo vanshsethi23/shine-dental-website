@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import poppins600 from '@fontsource/poppins/files/poppins-latin-600-normal.woff2?url';
+import { getImage } from 'astro:assets';
+import badge from '../assets/logo-badge.png';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import FloatingActions from '../components/FloatingActions.astro';
+import JsonLd from '../components/JsonLd.astro';
+import Analytics from '../components/Analytics.astro';
+import Reveal from '../components/Reveal.astro';
+import { clinic } from '../data/clinic';
+import { absolute } from '../lib/env';
+import { dentist, breadcrumbs as breadcrumbLd } from '../lib/jsonld';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Inner pages: [{name, path}] from Home to this page. */
+  crumbs?: { name: string; path: string }[];
+  jsonLd?: unknown[];
+  noindex?: boolean;
+}
+const { title, description, crumbs, jsonLd = [], noindex = false } = Astro.props;
+const canonical = absolute(Astro.url.pathname);
+const ogImage = absolute('/og-image.png');
+const logoPng = await getImage({ src: badge, width: 512, height: 512, format: 'png' });
+const structured = [dentist(logoPng.src, '/og-image.png'), ...(crumbs ? [breadcrumbLd(crumbs)] : []), ...jsonLd];
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="preload" href={poppins600} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try { if (!sessionStorage.getItem('shine-logo-played')) { document.documentElement.classList.add('logo-play'); sessionStorage.setItem('shine-logo-played', '1'); } } catch (e) {}
+    </script>
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={clinic.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${clinic.name} badge: ${clinic.tagline}`} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <JsonLd data={structured} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+    <MobileActionBar />
+    <FloatingActions />
+    <Reveal />
+    <Analytics />
+  </body>
+</html>

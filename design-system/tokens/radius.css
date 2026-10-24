@@ -1,0 +1,9 @@
+/* The identity is a circle; corners stay soft but never novelty-round. */
+:root{
+  --radius-xs:4px;
+  --radius-sm:8px;
+  --radius-md:12px;   /* default card + input */
+  --radius-lg:20px;   /* feature panels, hero media */
+  --radius-pill:999px;/* buttons, chips, badges */
+  --radius-circle:50%;/* the badge, avatars, step markers */
+}

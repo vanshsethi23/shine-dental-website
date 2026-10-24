@@ -1,0 +1,30 @@
+PASS  Empty submit: name error shown  (Enter your full name.)
+PASS  Empty submit: mobile error shown  (Enter your mobile number.)
+PASS  Empty submit: consent error shown  (Tick the box to agree so we can contact you about your appointment.)
+PASS  Focus moves to the first error (name)
+PASS  Name field aria-invalid + aria-describedby -> error
+PASS  Error summary lists 3 linked errors
+PASS  Mobile "12345" rejected
+PASS  Mobile "5876543210" rejected
+PASS  Mobile "98765 43210" accepted
+PASS  Mobile "+91 98765 43210" accepted
+PASS  Mobile "+919876543210" accepted
+PASS  Mobile "09876543210" accepted
+PASS  Sunday 2026-10-25 rejected  (Sorry, we are closed on Sundays. Please choose a day from Monday to Saturday.)
+PASS  Past date rejected  (Choose today or a later date.)
+PASS  Monday 2026-10-26 accepted
+PASS  WhatsApp opens wa.me/918178729394  (https://api.whatsapp.com/send/?phone=918178729394&text=Hello)
+PASS  WhatsApp text is URL-encoded (no raw &, #, %, newline)
+PASS  WhatsApp text has every detail  (Hello Shine Dental Care, I would like to book an appointment. | Name: Asha Verma & Co | Mobile: +91 98765 43210 | Treatment: Root Canal Treatment (RCT) | Preferred day: Mon, 26 Oct 2026 | Preferred time: Evening (4:00 pm to 8:00 pm) | Visit: First visit | Details: Pain on the left side? 50% worse at night #urgent)
+PASS  WhatsApp path shows confirmation state  (Almost done: send the message in WhatsApp.)
+PASS  Endpoint: POST sent with form data
+PASS  Endpoint: confirmation state shown and focused
+PASS  No JS: form action is mailto (FORM_ENDPOINT unset)  (mailto:shinedentalcareimplantcentre@gmail.com)
+PASS  No JS: required attributes present for native validation
+PASS  No JS: WhatsApp button hidden, email submit visible
+PASS  No JS: noscript offers email and both phone numbers
+PASS  No JS: action bar still offers Call / WhatsApp / Directions
+PASS  ?treatment=dental-implants preselects Dental Implants
+
+All 27 form checks passed.
+exit 0

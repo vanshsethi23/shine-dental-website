@@ -1,0 +1,29 @@
+<script>
+  /**
+   * Calm scroll reveal using Motion (motion.dev, the framework-free engine
+   * behind Framer Motion): fades plus an 8px rise, 280ms, standard easing.
+   * Only elements that start below the fold are touched, so nothing above the
+   * fold (and never the hero headline) is hidden or delayed. Skipped entirely
+   * for prefers-reduced-motion. Without JS, everything is simply visible.
+   */
+  import { animate } from 'motion/mini';
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    const targets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal] > *'))
+      .filter((el) => el.getBoundingClientRect().top > window.innerHeight);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target as HTMLElement;
+        io.unobserve(el);
+        const siblings = Array.from(el.parentElement?.children ?? []);
+        const delay = Math.min(siblings.indexOf(el), 5) * 0.04;
+        animate(el, { opacity: [0, 1], transform: ['translateY(8px)', 'translateY(0)'] }, { duration: 0.28, delay, ease: [0.4, 0, 0.2, 1] })
+          .then(() => { el.style.transform = ''; });
+        el.removeAttribute('data-reveal-pending');
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    targets.forEach((el) => { el.setAttribute('data-reveal-pending', ''); io.observe(el); });
+  }
+</script>

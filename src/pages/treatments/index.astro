@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import TreatmentCard from '../../components/TreatmentCard.astro';
+import CTABand from '../../components/CTABand.astro';
+import { clinic } from '../../data/clinic';
+import { treatments } from '../../data/treatments';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Treatments', path: '/treatments/' }];
+---
+<BaseLayout
+  title={`Dental Treatments in Lajpat Nagar, New Delhi | ${clinic.shortName}`}
+  description={`All ${treatments.length} treatments at ${clinic.name}, Lajpat Nagar 1, New Delhi: Dental Implants, Root Canal Treatment, Crowns & Bridges, braces, dentures, scaling and more.`}
+  crumbs={crumbs}
+>
+  <PageHead crumbs={crumbs} eyebrow="Our treatments" title="Comprehensive Care" intro="From routine hygiene to complex surgical procedures, all under one roof." />
+  <section class="section" aria-label="All treatments">
+    <div class="container">
+      <div class="filter js-only" data-filter>
+        <label class="field__label" for="treatment-filter">Filter treatments</label>
+        <input class="input" id="treatment-filter" type="search" placeholder="e.g. implant, children" autocomplete="off" aria-describedby="treatment-filter-status" />
+        <p class="filter__status" id="treatment-filter-status" aria-live="polite"></p>
+      </div>
+      <ul class="grid grid--3" role="list" data-filter-list>
+        {treatments.map((t) => <li style="max-width:none"><TreatmentCard treatment={t} headingLevel="h2" /></li>)}
+      </ul>
+      <p class="empty" data-filter-empty hidden>No treatment matches that. Try another word, or <a href="/contact/#book">ask us when you book</a>.</p>
+    </div>
+  </section>
+  <CTABand />
+</BaseLayout>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-filter]');
+  const input = document.querySelector<HTMLInputElement>('#treatment-filter');
+  const status = document.querySelector<HTMLElement>('#treatment-filter-status');
+  const empty = document.querySelector<HTMLElement>('[data-filter-empty]');
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-filter-list] > li'));
+  // Plain-language synonyms so patients find treatments in their own words.
+  const synonyms: Record<string, string> = {
+    child: 'pediatric paediatric kids', kid: 'pediatric', baby: 'pediatric', cleaning: 'scaling', clean: 'scaling',
+    brace: 'orthodontic', aligner: 'orthodontic', straight: 'orthodontic', denture: 'full mouth', cap: 'crown',
+    nerve: 'root canal', rct: 'root canal', pull: 'extraction', remove: 'extraction', wisdom: 'extraction',
+    cavity: 'filling', whitening: 'cosmetic scaling', ulcer: 'ulcers', missing: 'implant bridge denture',
+  };
+  if (box && input && status && empty) {
+    const run = () => {
+      const raw = input.value.trim().toLowerCase();
+      const words = raw.split(/\s+/).filter(Boolean);
+      let shown = 0;
+      items.forEach((li) => {
+        const hay = li.querySelector<HTMLElement>('[data-treatment]')?.dataset.treatment || '';
+        const match = words.every((w) => hay.includes(w) || Object.entries(synonyms).some(([k, v]) => w.startsWith(k) && v.split(' ').some((s) => hay.includes(s))));
+        li.hidden = !match;
+        if (match) shown++;
+      });
+      empty.hidden = shown !== 0;
+      status.textContent = raw ? `${shown} of ${items.length} treatments shown` : '';
+    };
+    input.addEventListener('input', run);
+  }
+</script>

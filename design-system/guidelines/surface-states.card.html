@@ -1,0 +1,9 @@
+<!-- @dsCard group="Surfaces" viewport="700x180" name="Interaction states" subtitle="Darken on hover, 0.985 scale on press, 3px focus ring — never an opacity fade" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css"><style>html,body{margin:0}body{padding:20px 24px;font-family:var(--font-body);font-size:13px;color:var(--text-body);background:var(--surface-page)}.lbl{font-family:var(--font-display);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}.mono{font-variant-numeric:tabular-nums;letter-spacing:.02em}.g{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:start}.btn{font-family:var(--font-display);font-weight:600;font-size:13px;padding:11px 16px;border-radius:var(--radius-pill);background:var(--shine-blue);color:#fff;text-align:center}.k{font-family:var(--font-display);font-weight:600;font-size:10.5px;color:var(--root-navy);margin-top:9px}.v{font-size:10.5px;color:var(--text-muted);line-height:1.45}</style></head><body>
+<div class="g">
+<div><div class="btn">Book</div><div class="k">Rest</div><div class="v">#004AAD</div></div>
+<div><div class="btn" style="background:var(--shine-blue-hover)">Book</div><div class="k">Hover</div><div class="v">darkens to #003D8F</div></div>
+<div><div class="btn" style="background:var(--shine-blue-press);transform:scale(.985)">Book</div><div class="k">Press</div><div class="v">#00306F + scale .985</div></div>
+<div><div class="btn" style="box-shadow:var(--focus-ring)">Book</div><div class="k">Focus</div><div class="v">3px rgba(0,74,173,.28)</div></div>
+<div><div class="btn" style="background:var(--action-disabled-bg);color:var(--action-disabled-fg)">Book</div><div class="k">Disabled</div><div class="v">tint fill, not 50% opacity</div></div>
+</div></body></html>

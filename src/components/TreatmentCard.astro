@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import type { Treatment } from '../data/treatments';
+interface Props { treatment: Treatment; headingLevel?: 'h2' | 'h3'; }
+const { treatment: t, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<article class="card card--link tcard" data-treatment={`${t.name} ${t.description}`.toLowerCase()}>
+  <span class="tcard__icon" aria-hidden="true"><Icon name={t.icon} size={22} /></span>
+  <H class="tcard__title"><a href={`/treatments/${t.slug}/`}>{t.name}</a></H>
+  <p class="tcard__desc">{t.description}</p>
+  <span class="tcard__more" aria-hidden="true">Read more <Icon name="arrow-right" size={16} /></span>
+</article>

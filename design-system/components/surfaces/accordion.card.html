@@ -1,0 +1,13 @@
+<!-- @dsCard group="Components" viewport="700x300" name="Accordion" subtitle="Patient questions — one panel open, height animated at 180ms" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css"><script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script><script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script><script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script><script src="../../_ds_bundle.js"></script><style>html,body{margin:0}body{padding:20px 24px;background:var(--surface-page)}.lab{font-family:var(--font-display);font-weight:600;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);margin-bottom:9px}.grp{display:flex;flex-wrap:wrap;gap:12px;align-items:center}</style></head><body><div id="root"></div><script type="text/babel">
+const { Accordion } = window.ShineDentalDesignSystem_e420c1;
+
+function Demo(){
+  return <Accordion items={[
+    {question:'Does a root canal hurt?',answer:'The tooth is numbed before we start. Most people feel pressure but not pain, and soreness for a day or two afterwards is normal.'},
+    {question:'How long do implants take?',answer:'An implant is a small titanium post that takes the place of a tooth root. We place it, let the bone heal around it, then fit the crown on top. Most people need two visits, about three months apart.'},
+    {question:'Do you see children?',answer:'Yes. Paediatric appointments are booked in the quieter morning slots, and a parent stays in the room throughout.'}
+  ]}/>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script></body></html>

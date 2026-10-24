@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Clinic page" description="Shine Dental marketing page — sticky header, hero, treatment grid, patient questions, booking band, navy footer" -->
+<helmet>
+<script src="./ds-base.js"></script>
+<style>@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
+</helmet>
+<div style="font-family:var(--font-body);color:var(--root-navy);background:#fff">
+<header style="position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #E2EAF4">
+<div style="max-width:1200px;margin:0 auto;height:72px;padding:0 48px;display:flex;align-items:center;gap:32px">
+<img src="../../assets/logo-badge.png" alt="Shine Dental Care &amp; Implant Centre" style="width:48px;height:48px;display:block">
+<span style="display:grid;gap:3px"><span style="font-family:var(--font-display);font-weight:600;font-size:15px;color:#07306E">Shine Dental Care</span><span style="font-family:var(--font-display);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5B6B84">&amp; Implant Centre</span></span>
+<nav style="display:flex;align-items:center;gap:28px;margin-left:auto;font-family:var(--font-display);font-weight:500;font-size:15px">
+<a href="#treatments" style="text-decoration:none;color:#004AAD;border-bottom:2px solid #FFF200;padding-bottom:3px">Home</a>
+<a href="#treatments" style="text-decoration:none;color:#07306E">Treatments</a>
+<a href="#about" style="text-decoration:none;color:#07306E">About</a>
+<a href="#book" style="text-decoration:none;color:#07306E">Contact</a>
+</nav>
+<a href="tel:+919811012345" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:500;font-size:15px;font-variant-numeric:tabular-nums;color:#07306E">+91 98110 12345</a>
+<x-import component-from-global-scope="ShineDentalDesignSystem_e420c1.Button" size="sm" hint-size="180px,40px">Book an appointment</x-import>
+</div>
+</header>
+<section style="max-width:1200px;margin:0 auto;padding:64px 48px;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center">
+<div style="display:grid;gap:20px;justify-items:start">
+<span style="font-family:var(--font-display);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#004AAD">New Delhi · Since 2014</span>
+<h1 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:46px;line-height:1.15;letter-spacing:-.015em;color:#07306E">Your Smile is Our Passion</h1>
+<span style="width:64px;height:4px;border-radius:2px;background:#FFF200"></span>
+<p style="margin:0;font-size:17px;line-height:1.6;max-width:62ch;color:#5B6B84">Comprehensive dental care in one place. We treat what needs treating, explain what we are doing, and send you home knowing what happens next.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+<x-import component-from-global-scope="ShineDentalDesignSystem_e420c1.Button" size="lg" hint-size="220px,52px">Book an appointment</x-import>
+<x-import component-from-global-scope="ShineDentalDesignSystem_e420c1.Button" size="lg" variant="secondary" hint-size="200px,52px">See all treatments</x-import>
+</div>
+</div>
+<x-import component-from-global-scope="ShineDentalDesignSystem_e420c1.MediaPlaceholder" ratio="4 / 3" caption="Patient and dentist in the operatory — natural light, cool-neutral white balance" hint-size="100%,380px"></x-import>
+</section>
+<section id="treatments" style="background:#F1F5FA">
+<div style="max-width:1200px;margin:0 auto;padding:96px 48px;display:grid;gap:40px">
+<div style="display:grid;gap:12px;justify-items:center;text-align:center;max-width:720px;margin-inline:auto">
+<span style="font-family:var(--font-display);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#004AAD">Our treatments</span>
+<h2 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:32px;line-height:1.15;letter-spacing:-.015em;color:#07306E">Comprehensive dental solutions, not just treatments</h2>
+<span style="width:48px;height:4px;border-radius:2px;background:#FFF200"></span>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#5B6B84">Start with a consultation and we will tell you plainly what you need, what it costs, and how many visits it takes.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+<x-import component-from-global-scope="ShineDentalDesignSystem_e420c1.TreatmentCard" tone="paper" icon="sparkles" name="Teeth Scaling" description="Revitalise your smile with our Teeth Whitening (Scaling) treatment, designed to brighten teeth and enhance your natural radiance." hint-size="100%,240px"></x-import>
+<x-import component-from-global-scope="ShineDentalDesignSystem_e420c1.TreatmentCard" tone="paper" icon="activity" name="Root Canal Treatment (RCT)" description="Experience pain relief and preserve your natural tooth with our precise Root Canal Treatment, ensuring lasting oral health and comfort." hint-size="100%,240px"></x-import>
+<x-import component-from-global-scope="ShineDentalDesignSystem_e420c1.TreatmentCard" tone="paper" icon="shield-check" name="Dental Implants" description="Revolutionise your smile with Dental Implants – natural-looking, durable solutions for a confident, lasting transformation." hint-size="100%,240px"></x-import>
+</div>
+</div>
+</section>
+<section id="about" style="max-width:1200px;margin:0 auto;padding:96px 48px;display:grid;gap:40px">
+<div style="display:grid;gap:12px">
+<span style="font-family:var(--font-display);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#004AAD">Patient questions</span>
+<h2 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:32px;line-height:1.15;letter-spacing:-.015em;color:#07306E">What people ask before their first visit</h2>
+<span style="width:48px;height:4px;border-radius:2px;background:#FFF200"></span>
+</div>
+<div style="max-width:860px">
+<x-import component-from-global-scope="ShineDentalDesignSystem_e420c1.Accordion" items="{{ faq }}" hint-size="100%,280px"></x-import>
+</div>
+</section>
+<x-import id="book" component-from-global-scope="ShineDentalDesignSystem_e420c1.CTABand" title="Book your first consultation" eyebrow="Ready when you are" intro="Tell us what you would like to be seen for and we will confirm a slot the same day." action="{{ bookAction }}" secondary="{{ callAction }}" hint-size="100%,220px"></x-import>
+<x-import component-from-global-scope="ShineDentalDesignSystem_e420c1.SiteFooter" logo-src="../../assets/logo-badge.png" phone="+91 98110 12345" address="Clinic address to be confirmed — New Delhi" hours="{{ hours }}" columns="{{ footerColumns }}" hint-size="100%,380px"></x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      faq: [
+        { question: 'Does a root canal hurt?', answer: 'The tooth is numbed before we start. Most people feel pressure but not pain, and soreness for a day or two afterwards is normal.' },
+        { question: 'How long do dental implants take?', answer: 'An implant is a small titanium post that takes the place of a tooth root. We place it, let the bone heal around it, then fit the crown on top. Most people need two visits, about three months apart.' },
+        { question: 'Do you see children?', answer: 'Yes. Paediatric appointments are booked in the quieter morning slots, and a parent stays in the room throughout.' }
+      ],
+      hours: [{ days: 'Mon–Sat', time: '10:00–20:00' }, { days: 'Sunday', time: '11:00–14:00' }],
+      footerColumns: [
+        { title: 'Treatments', links: ['Dental Implants', 'Root Canal Treatment (RCT)', 'Orthodontic Treatment', 'Cosmetic Dentistry'] },
+        { title: 'Clinic', links: ['About the clinic', 'Patient questions', 'Book an appointment'] }
+      ],
+      bookAction: { label: 'Book an appointment' },
+      callAction: { label: 'Call +91 98110 12345' }
+    };
+  }
+}
+</script>
+</body>
+</html>

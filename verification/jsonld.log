@@ -1,0 +1,22 @@
+JSON-LD types per page:
+/                                          Dentist, FAQPage
+/404.html                                  Dentist
+/about/                                    Dentist, BreadcrumbList
+/contact/                                  Dentist, BreadcrumbList, FAQPage
+/privacy/                                  Dentist, BreadcrumbList
+/results/                                  Dentist, BreadcrumbList
+/treatments/                               Dentist, BreadcrumbList
+/treatments/cosmetic-dentistry/            Dentist, BreadcrumbList, Service, FAQPage
+/treatments/crowns-and-bridges/            Dentist, BreadcrumbList, Service, FAQPage
+/treatments/dental-filling/                Dentist, BreadcrumbList, Service, FAQPage
+/treatments/dental-implants/               Dentist, BreadcrumbList, Service, FAQPage
+/treatments/full-mouth-rehabilitation/     Dentist, BreadcrumbList, Service, FAQPage
+/treatments/mouth-ulcers/                  Dentist, BreadcrumbList, Service, FAQPage
+/treatments/orthodontic-treatment/         Dentist, BreadcrumbList, Service, FAQPage
+/treatments/pediatric-dentistry/           Dentist, BreadcrumbList, Service, FAQPage
+/treatments/root-canal-treatment/          Dentist, BreadcrumbList, Service, FAQPage
+/treatments/teeth-scaling/                 Dentist, BreadcrumbList, Service, FAQPage
+/treatments/tooth-extraction/              Dentist, BreadcrumbList, Service, FAQPage
+
+All 18 pages: JSON-LD parses and every required field is present.
+exit 0

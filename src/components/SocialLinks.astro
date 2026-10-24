@@ -1,0 +1,17 @@
+---
+/** The four social profiles as their real brand icons (accessible names kept). */
+import Icon from './Icon.astro';
+import { clinic } from '../data/clinic';
+interface Props { size?: 'md' | 'lg'; }
+const { size = 'md' } = Astro.props;
+---
+<ul class:list={['social', `social--${size}`]} role="list">
+  {clinic.social.map((s) => (
+    <li>
+      <a class="social__btn" href={s.url} rel="noopener" target="_blank" style={`--brand:${s.color}`} title={s.name}>
+        <Icon brand name={s.icon} size={size === 'lg' ? 24 : 20} />
+        <span class="sr-only">{s.name} (opens in a new tab)</span>
+      </a>
+    </li>
+  ))}
+</ul>

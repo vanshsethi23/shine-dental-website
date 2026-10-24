@@ -1,0 +1,30 @@
+---
+/**
+ * GA4, only when GA4_ID is set. Loads after the page is interactive (after
+ * load + idle) and sends: click_call, click_whatsapp, click_directions,
+ * book_submit, book_whatsapp, click_review. Renders nothing when unset.
+ */
+import { GA4_ID } from '../lib/env';
+---
+{GA4_ID && (
+  <script is:inline define:vars={{ id: GA4_ID }}>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    window.gtag = gtag;
+    var start = function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', id);
+    };
+    var later = function () { ('requestIdleCallback' in window) ? requestIdleCallback(start, { timeout: 4000 }) : setTimeout(start, 2000); };
+    if (document.readyState === 'complete') later(); else addEventListener('load', later);
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-ev]');
+      if (a) gtag('event', a.getAttribute('data-ev'), { link_url: a.href || '', page_path: location.pathname });
+    }, true);
+    document.addEventListener('shine:track', function (e) { gtag('event', e.detail.name, e.detail.params || {}); });
+  </script>
+)}

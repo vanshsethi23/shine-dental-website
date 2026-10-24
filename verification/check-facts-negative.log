@@ -1,0 +1,6 @@
+[1] const a = '+91 98918 21130'; -> src/pages/zz-negative-test.ts:1  hard-coded phone +91 98918 21130 ("98918 21130"). Render it from src/data/clinic.ts.
+[1] const b = '9999893722'; -> src/pages/zz-negative-test.ts:1  hard-coded phone +91 99998 93722 ("9999893722"). Render it from src/data/clinic.ts.
+[1] const c = 'shinedentalcareimplantcentre@gmail.com'; -> src/pages/zz-negative-test.ts:1  hard-coded email shinedentalcareimplantcentre@gmail.com ("shinedentalcareimplantcentre@gmail.com"). Render it from src/data/clinic.ts.
+[1] const d = 'Open until 8:00 pm'; -> src/pages/zz-negative-test.ts:1  hard-coded hours string "8:00 pm" ("8:00 pm"). Render it from src/data/clinic.ts.
+[1] const e = 'opens 16:00'; -> src/pages/zz-negative-test.ts:1  hard-coded hours string "16:00" ("16:00"). Render it from src/data/clinic.ts.
+[1] const f = 'Your Smile is Our Passion'; -> src/pages/zz-negative-test.ts:1  wrong tagline "Your Smile is Our Passion". It is "Your Smile, Our Passion".

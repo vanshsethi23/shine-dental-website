@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import CTABand from '../components/CTABand.astro';
+import AddressText from '../components/AddressText.astro';
+import { clinic, primaryPhone, telHref } from '../data/clinic';
+import { GA4_ID, FORM_ENDPOINT } from '../lib/env';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Privacy notice', path: '/privacy/' }];
+---
+<BaseLayout
+  title={`Privacy Notice | ${clinic.name}`}
+  description={`How ${clinic.name} uses the details you share through the appointment form, and how to ask for them to be deleted.`}
+  crumbs={crumbs}
+>
+  <PageHead crumbs={crumbs} title="Privacy notice" intro="How we use the details you give us when you ask for an appointment.">
+    <p class="draft-banner" role="note">Draft: to be reviewed before launch.</p>
+  </PageHead>
+  <section class="section">
+    <div class="container text-col prose">
+      <p>This notice is written with India's Digital Personal Data Protection Act, 2023 in mind. {clinic.name} ("we") is responsible for the personal data described here.</p>
+
+      <h2>What the booking form collects</h2>
+      <p>Your full name, your mobile number, the treatment you are interested in, your preferred day and time, whether this is your first visit, and anything you choose to tell us about why you would like to be seen.</p>
+      <p>Please do not send detailed medical records through the form. We will ask for health information we need in person, at your visit.</p>
+
+      <h2>Why we use it</h2>
+      <p>Only to contact you about your appointment: to confirm, change or remind you of it. We use it because you give your consent when you tick the consent box. We do not use it for marketing and we do not sell it.</p>
+
+      <h2>Who sees it</h2>
+      <p>The clinic's front-desk team and dentists. Depending on how you send the form, your details also pass through {FORM_ENDPOINT ? 'our form-handling service, which stores them on our behalf, and' : ''} WhatsApp (Meta) if you choose "Send on WhatsApp", or your email provider if you send by email. Those services handle data under their own privacy terms.</p>
+      <p>Pages with a map show an embedded Google Map. When it loads, Google may set cookies and receive your IP address under Google's own privacy policy. The map is only loaded when you scroll to it.</p>
+      {GA4_ID && <p>This website uses Google Analytics to count visits and clicks on the call, WhatsApp, directions and booking buttons. It does not receive the details you type into the form.</p>}
+
+      <h2>How long we keep it</h2>
+      <p>Appointment requests that do not lead to a visit are deleted after [retention period to be confirmed by the clinic]. If you become a patient, your details form part of your clinical record, which we keep for as long as the law requires for dental records.</p>
+
+      <h2>Your rights</h2>
+      <p>You can ask to see the details we hold about you, ask us to correct them, withdraw your consent, or ask us to delete them. Withdrawing consent does not affect anything we did before you withdrew it. You may also raise a complaint with the Data Protection Board of India.</p>
+
+      <h2>How to contact us</h2>
+      <p>Email <a href={`mailto:${clinic.email}?subject=Privacy%20request`}>{clinic.email}</a>, call <a class="tnum" href={telHref(primaryPhone)}>{primaryPhone.display}</a>, or write to us at <AddressText />. We will reply to deletion and access requests as quickly as we can and in any case within the time the law allows. [Name of the person responsible for data requests to be added.]</p>
+
+      <p class="muted" style="font-size:15px">Last updated: [date to be added at launch].</p>
+    </div>
+  </section>
+  <CTABand />
+</BaseLayout>

@@ -1,0 +1,42 @@
+---
+/**
+ * Floating quick actions, bottom right, in the brand palette:
+ * Book (Shine Blue), WhatsApp (white disc, WhatsApp glyph), Call (Root Navy),
+ * Back to top (Signal Yellow, appears after scrolling).
+ * Desktop/tablet only for Book/WhatsApp/Call: phones already have the bottom
+ * action bar and the header Book button, so phones get Back to top only.
+ * Each button has an accessible name and shows a text label on hover/focus.
+ */
+import Icon from './Icon.astro';
+import { clinic, primaryPhone, telHref, waHref } from '../data/clinic';
+---
+<div class="fab" data-fab>
+  <a class="fab__btn fab__btn--book fab__btn--wide-only" href="/contact/#book" aria-label="Book an appointment">
+    <Icon name="calendar-days" size={24} /><span class="fab__label" aria-hidden="true">Book an appointment</span>
+  </a>
+  <a class="fab__btn fab__btn--wa fab__btn--wide-only" href={waHref()} target="_blank" rel="noopener" data-ev="click_whatsapp" aria-label={`WhatsApp us on ${clinic.whatsapp.display} (opens WhatsApp)`}>
+    <Icon brand name="whatsapp" size={26} /><span class="fab__label" aria-hidden="true">WhatsApp us</span>
+  </a>
+  <a class="fab__btn fab__btn--call fab__btn--wide-only" href={telHref(primaryPhone)} data-ev="click_call" aria-label={`Call ${primaryPhone.display}`}>
+    <Icon name="phone" size={24} /><span class="fab__label" aria-hidden="true">Call {primaryPhone.display}</span>
+  </a>
+  <a class="fab__btn fab__btn--top" href="#main" aria-label="Back to top" data-fab-top>
+    <Icon name="chevron-up" size={26} /><span class="fab__label" aria-hidden="true">Back to top</span>
+  </a>
+</div>
+
+<script>
+  const top = document.querySelector<HTMLAnchorElement>('[data-fab-top]');
+  if (top) {
+    let ticking = false;
+    const update = () => { ticking = false; top.classList.toggle('is-visible', window.scrollY > 600); };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+    top.addEventListener('click', (e) => {
+      e.preventDefault();
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+      document.getElementById('main')?.focus({ preventScroll: true });
+    });
+  }
+</script>

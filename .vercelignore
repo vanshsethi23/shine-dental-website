@@ -1,0 +1,10 @@
+# Never upload secrets or bulky source material.
+.env
+.env.*
+!.env.example
+node_modules
+.astro
+dist
+inputs
+verification
+.DS_Store

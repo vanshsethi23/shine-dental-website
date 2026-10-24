@@ -1,0 +1,40 @@
+/                                          P100 A100 BP100 SEO100  LCP 1736ms CLS 0 TBT 0ms  161KB  runs[100,100,100] 
+/about/                                    P100 A100 BP100 SEO100  LCP 1657ms CLS 0 TBT 0ms  271KB  runs[100,100,100] 
+/contact/                                  P99 A100 BP100 SEO100  LCP 1580ms CLS 0 TBT 0ms  551KB  runs[99,99,99] 
+/privacy/                                  P100 A100 BP100 SEO100  LCP 1580ms CLS 0 TBT 0ms  95KB  runs[100,100,100] 
+/results/                                  P100 A100 BP100 SEO100  LCP 1579ms CLS 0 TBT 0ms  96KB  runs[100,100,100] 
+/treatments/                               P100 A100 BP100 SEO100  LCP 1579ms CLS 0 TBT 0ms  96KB  runs[100,100,100] 
+/treatments/cosmetic-dentistry/            P100 A100 BP100 SEO100  LCP 1580ms CLS 0 TBT 0ms  96KB  runs[99,100,100] 
+/treatments/crowns-and-bridges/            P100 A100 BP100 SEO100  LCP 1580ms CLS 0 TBT 0ms  96KB  runs[100,100,100] 
+/treatments/dental-filling/                P100 A100 BP100 SEO100  LCP 1579ms CLS 0 TBT 0ms  96KB  runs[100,100,100] 
+/treatments/dental-implants/               P100 A100 BP100 SEO100  LCP 1581ms CLS 0 TBT 0ms  96KB  runs[100,100,100] 
+/treatments/full-mouth-rehabilitation/     P100 A100 BP100 SEO100  LCP 1581ms CLS 0 TBT 0ms  96KB  runs[100,100,100] 
+/treatments/mouth-ulcers/                  P100 A100 BP100 SEO100  LCP 1580ms CLS 0 TBT 0ms  96KB  runs[100,100,100] 
+/treatments/orthodontic-treatment/         P100 A100 BP100 SEO100  LCP 1581ms CLS 0 TBT 0ms  96KB  runs[100,100,100] 
+/treatments/pediatric-dentistry/           P100 A100 BP100 SEO100  LCP 1580ms CLS 0 TBT 0ms  96KB  runs[100,100,100] 
+/treatments/root-canal-treatment/          P100 A100 BP100 SEO100  LCP 1580ms CLS 0 TBT 0ms  96KB  runs[100,100,100] 
+/treatments/teeth-scaling/                 P100 A100 BP100 SEO100  LCP 1582ms CLS 0 TBT 0ms  96KB  runs[99,100,100] 
+/treatments/tooth-extraction/              P100 A100 BP100 SEO100  LCP 1582ms CLS 0 TBT 0ms  96KB  runs[100,100,100] 
+
+| Page | Perf | A11y | BP | SEO | LCP | CLS | TBT | Transfer |
+|---|---|---|---|---|---|---|---|---|
+| `/` | 100 | 100 | 100 | 100 | 1.74 s | 0 | 0 ms | 161 KB |
+| `/about/` | 100 | 100 | 100 | 100 | 1.66 s | 0 | 0 ms | 271 KB |
+| `/contact/` | 99 | 100 | 100 | 100 | 1.58 s | 0 | 0 ms | 551 KB |
+| `/privacy/` | 100 | 100 | 100 | 100 | 1.58 s | 0 | 0 ms | 95 KB |
+| `/results/` | 100 | 100 | 100 | 100 | 1.58 s | 0 | 0 ms | 96 KB |
+| `/treatments/` | 100 | 100 | 100 | 100 | 1.58 s | 0 | 0 ms | 96 KB |
+| `/treatments/cosmetic-dentistry/` | 100 | 100 | 100 | 100 | 1.58 s | 0 | 0 ms | 96 KB |
+| `/treatments/crowns-and-bridges/` | 100 | 100 | 100 | 100 | 1.58 s | 0 | 0 ms | 96 KB |
+| `/treatments/dental-filling/` | 100 | 100 | 100 | 100 | 1.58 s | 0 | 0 ms | 96 KB |
+| `/treatments/dental-implants/` | 100 | 100 | 100 | 100 | 1.58 s | 0 | 0 ms | 96 KB |
+| `/treatments/full-mouth-rehabilitation/` | 100 | 100 | 100 | 100 | 1.58 s | 0 | 0 ms | 96 KB |
+| `/treatments/mouth-ulcers/` | 100 | 100 | 100 | 100 | 1.58 s | 0 | 0 ms | 96 KB |
+| `/treatments/orthodontic-treatment/` | 100 | 100 | 100 | 100 | 1.58 s | 0 | 0 ms | 96 KB |
+| `/treatments/pediatric-dentistry/` | 100 | 100 | 100 | 100 | 1.58 s | 0 | 0 ms | 96 KB |
+| `/treatments/root-canal-treatment/` | 100 | 100 | 100 | 100 | 1.58 s | 0 | 0 ms | 96 KB |
+| `/treatments/teeth-scaling/` | 100 | 100 | 100 | 100 | 1.58 s | 0 | 0 ms | 96 KB |
+| `/treatments/tooth-extraction/` | 100 | 100 | 100 | 100 | 1.58 s | 0 | 0 ms | 96 KB |
+
+Every page meets every Lighthouse threshold.
+exit 0

@@ -1,0 +1,5 @@
+---
+interface Props { data: unknown | unknown[]; }
+const list = ([] as unknown[]).concat(Astro.props.data);
+---
+{list.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}

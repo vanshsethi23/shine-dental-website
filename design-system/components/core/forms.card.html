@@ -1,0 +1,26 @@
+<!-- @dsCard group="Components" viewport="700x400" name="Forms" subtitle="Field, Input, Textarea, Select, Checkbox, Radio, Switch — with error state" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css"><script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script><script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script><script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script><script src="../../_ds_bundle.js"></script><style>html,body{margin:0}body{padding:20px 24px;background:var(--surface-page)}.lab{font-family:var(--font-display);font-weight:600;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);margin-bottom:9px}.grp{display:flex;flex-wrap:wrap;gap:12px;align-items:center}</style></head><body><div id="root"></div><script type="text/babel">
+const { Field, Input, Textarea, Select, Checkbox, Radio, Switch } = window.ShineDentalDesignSystem_e420c1;
+
+function Demo(){
+  const [v,setV]=React.useState('new');
+  const [wa,setWa]=React.useState(true);
+  const [hi,setHi]=React.useState(false);
+  return <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'18px 24px'}}>
+    <Field label="Full name" htmlFor="n" required><Input id="n" placeholder="Your name"/></Field>
+    <Field label="Mobile number" htmlFor="t" error="Enter a 10-digit mobile number."><Input id="t" invalid defaultValue="9811" inputMode="tel"/></Field>
+    <Field label="Treatment" htmlFor="tr" hint="Not sure? Leave it and we will advise."><Select id="tr" placeholder="Not sure yet" options={['Teeth Scaling','Root Canal Treatment (RCT)','Dental Implants','Orthodontic Treatment']}/></Field>
+    <Field label="Preferred time" htmlFor="pt"><Select id="pt" options={['Morning · 10:00–13:00','Afternoon · 13:00–16:00','Evening · 16:00–20:00']}/></Field>
+    <Field label="What would you like to be seen for?" htmlFor="r" style={{gridColumn:'1 / -1'}}><Textarea id="r" rows={2} placeholder="A short description is enough."/></Field>
+    <div style={{display:'grid',gap:2}}>
+      <Radio id="a" name="v" value="new" checked={v==='new'} onChange={e=>setV(e.target.value)} label="First visit"/>
+      <Radio id="b" name="v" value="ret" checked={v==='ret'} onChange={e=>setV(e.target.value)} label="Returning patient"/>
+    </div>
+    <div style={{display:'grid',gap:2}}>
+      <Checkbox id="wa" checked={wa} onChange={e=>setWa(e.target.checked)} label="Remind me on WhatsApp"/>
+      <Switch id="hi" checked={hi} onChange={e=>setHi(e.target.checked)} label="हिन्दी में पढ़ें"/>
+    </div>
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script></body></html>

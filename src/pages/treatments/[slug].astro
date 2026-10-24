@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import Icon from '../../components/Icon.astro';
+import TreatmentCard from '../../components/TreatmentCard.astro';
+import FaqList from '../../components/FaqList.astro';
+import CTABand from '../../components/CTABand.astro';
+import { clinic, primaryPhone, telHref, waHref } from '../../data/clinic';
+import { treatments, treatmentBySlug, type Treatment } from '../../data/treatments';
+import { hoursRows } from '../../lib/hours';
+import { treatmentGraphics } from '../../data/treatment-graphics';
+import BeforeAfter from '../../components/BeforeAfter.astro';
+import { results } from '../../data/results';
+import { service, faqPage } from '../../lib/jsonld';
+
+export function getStaticPaths() {
+  return treatments.map((t) => ({ params: { slug: t.slug }, props: { treatment: t } }));
+}
+interface Props { treatment: Treatment; }
+const { treatment: t } = Astro.props;
+const related = t.related.map(treatmentBySlug).filter(Boolean) as Treatment[];
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Treatments', path: '/treatments/' },
+  { name: t.name, path: `/treatments/${t.slug}/` },
+];
+const cases = results.filter((r) => r.treatmentSlug === t.slug);
+const shownCases = cases.slice(0, 4);
+const reviewMarker = '<!-- DENTIST REVIEW REQUIRED -->';
+---
+<BaseLayout
+  title={`${t.seoName} in Lajpat Nagar, New Delhi | ${clinic.shortName}`}
+  description={t.metaDescription}
+  crumbs={crumbs}
+  jsonLd={[service(t), faqPage(t.faqs)]}
+>
+  <PageHead crumbs={crumbs} eyebrow={t.slug === 'mouth-ulcers' ? 'Diagnosis and treatment' : 'Treatment'} title={t.name} intro={t.description} graphic={treatmentGraphics[t.slug]}>
+    <p class="fee-line">Consultation fee: {clinic.consultationFee ?? 'to be confirmed'}</p>
+  </PageHead>
+
+  <div class="section">
+    <div class="container detail">
+      <div class="stack-lg">
+        <Fragment set:html={reviewMarker} />
+        <p class="review-note" role="note"><Icon name="info" size={18} /><span>General information only. Your dentist will advise on your own treatment after examining you.</span></p>
+
+        <section class="detail__section" aria-labelledby="who">
+          <Fragment set:html={reviewMarker} />
+          <h2 id="who">Who it's for</h2>
+          <ul class="checklist" role="list">
+            {t.whoFor.map((w) => <li><Icon name="check" size={20} /><span>{w}</span></li>)}
+          </ul>
+        </section>
+
+        <section class="detail__section" aria-labelledby="expect">
+          <Fragment set:html={reviewMarker} />
+          <h2 id="expect">What to expect</h2>
+          <ol class="steps">
+            {t.steps.map((s) => <li><span>{s}</span></li>)}
+          </ol>
+        </section>
+
+        <section class="detail__section" aria-labelledby="aftercare">
+          <Fragment set:html={reviewMarker} />
+          <h2 id="aftercare">Aftercare</h2>
+          <ul class="checklist" role="list">
+            {t.aftercare.map((a) => <li><Icon name="check" size={20} /><span>{a}</span></li>)}
+          </ul>
+        </section>
+
+        <section class="detail__section" aria-labelledby="tfaq">
+          <Fragment set:html={reviewMarker} />
+          <h2 id="tfaq">Questions about {t.name}</h2>
+          <FaqList items={t.faqs} />
+        </section>
+      </div>
+
+      <aside class="detail__aside" aria-label="Book this treatment">
+        <div class="card stack" style="gap:var(--space-4)">
+          <h2 style="font-size:22px">Book a consultation</h2>
+          <p class="muted" style="font-size:16px">Tell us you are interested in {t.name} and we will confirm a slot.</p>
+          <a class="btn btn--block" href={`/contact/?treatment=${t.slug}#book`}><Icon name="calendar-check" size={20} />Book an appointment</a>
+          <a class="btn btn--block btn--secondary tnum" href={telHref(primaryPhone)} data-ev="click_call"><Icon name="phone" size={20} />{primaryPhone.display}</a>
+          <a class="btn btn--block btn--secondary" href={waHref(`Hello ${clinic.shortName}, I would like to book an appointment for ${t.name}. Please let me know the available slots.`)} target="_blank" rel="noopener" data-ev="click_whatsapp"><Icon brand name="whatsapp" size={20} />WhatsApp us<span class="sr-only"> (opens WhatsApp)</span></a>
+        </div>
+        <div class="card" style="box-shadow:none;background:var(--cool-paper)">
+          <h2 class="eyebrow" style="margin-bottom:var(--space-3)">Clinic hours</h2>
+          <dl class="hours-list">
+            {hoursRows.map((r) => (<div><dt>{r.days}</dt>{r.times.map((x) => <dd>{x}</dd>)}</div>))}
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  {cases.length > 0 && (
+    <section class="section" aria-labelledby="proof-title">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-heading">
+            <span class="eyebrow">Before and after</span>
+            <h2 id="proof-title">{t.name} results</h2>
+            <span class="rule" aria-hidden="true"></span>
+            <p class="section-heading__intro">Real results from patients treated at our clinic. Drag the handle, or use the arrow keys, to compare.</p>
+          </div>
+          <a class="link-arrow" href={cases.length > shownCases.length ? `/results/?treatment=${t.slug}` : '/results/'}>{cases.length > shownCases.length ? `See all ${cases.length} ${t.name} results` : 'See all treatment results'} <Icon name="arrow-right" size={16} /></a>
+        </div>
+        <ul class:list={['grid', shownCases.length > 1 ? 'grid--2' : 'proof-single']} role="list">
+          {shownCases.map((r) => <li style="max-width:none"><BeforeAfter item={r} sizes="(min-width: 1024px) 560px, 92vw" showTreatmentLink={false} /></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--paper" aria-labelledby="related-title">
+    <div class="container">
+      <div class="section-head-row">
+        <h2 id="related-title">Related treatments</h2>
+        <a class="link-arrow" href="/treatments/">All treatments <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="grid grid--3">
+        {related.map((r) => <TreatmentCard treatment={r} />)}
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>

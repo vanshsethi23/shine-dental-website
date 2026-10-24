@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import TreatmentCard from '../components/TreatmentCard.astro';
+import MediaPlaceholder from '../components/MediaPlaceholder.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import PatientStories from '../components/PatientStories.astro';
+import FaqList from '../components/FaqList.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import CTABand from '../components/CTABand.astro';
+import ScrollHero from '../components/ScrollHero.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import AddressText from '../components/AddressText.astro';
+import { Picture } from 'astro:assets';
+import { placeholderImage } from '../data/team';
+import { hoursRows } from '../lib/hours';
+import { clinic, primaryPhone, telHref } from '../data/clinic';
+import { treatments, featuredTreatments } from '../data/treatments';
+import { faqs } from '../data/faqs';
+import { results, featuredResultIds } from '../data/results';
+import { getReviews } from '../lib/google-reviews';
+import { faqPage } from '../lib/jsonld';
+
+const reviewSet = await getReviews();
+const homeFaqs = faqs.slice(0, 6);
+const yearsLabel = 'over a decade';
+---
+<BaseLayout
+  title={`Dentist in Lajpat Nagar 1, New Delhi | ${clinic.name}`}
+  description={`${clinic.name}: a complete dental clinic in Lajpat Nagar 1, New Delhi since ${clinic.established}. Check-ups, fillings, Root Canal Treatment, Dental Implants and more. Book online, by phone or WhatsApp.`}
+  jsonLd={[faqPage(homeFaqs)]}
+>
+  <!-- 1. Hero: text and CTAs on navy, then scroll to reveal the clinic video -->
+  <ScrollHero rating={reviewSet.rating} reviewsUrl={reviewSet.profileUrl} />
+
+  <!-- 2. Trust row -->
+  <section class="section section--paper section--tight" aria-label="At a glance">
+    <div class="container">
+      <div class="stats" data-reveal>
+        <div class="stat"><span class="stat__value">{clinic.founderExperienceYears}+</span><span class="stat__label">Years of experience in dentistry</span></div>
+        <div class="stat"><span class="stat__value">{clinic.patientsServed.toLocaleString('en-IN')}+</span><span class="stat__label">Happy patients</span></div>
+        <div class="stat"><span class="stat__value">{treatments.length}</span><span class="stat__label">Advanced treatments</span></div>
+        <a class="stat" href={reviewSet.profileUrl} target="_blank" rel="noopener" data-ev="click_review">
+          <span class="stat__value stat__value--rating">{reviewSet.rating.toFixed(1)}<Icon name="star" size={34} class="stat__star" /></span>
+          <span class="stat__label">Google rating{reviewSet.reviewCount ? `, ${reviewSet.reviewCount} reviews` : ''}: see reviews<span class="sr-only"> (out of 5, opens Google in a new tab)</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Comprehensive Care -->
+  <section class="section" aria-labelledby="care-title">
+    <div class="container">
+      <div class="section-head-row">
+        <SectionHeading id="care-title" eyebrow="Our treatments" title="Comprehensive Care" intro="From routine hygiene to complex surgical procedures, all under one roof." />
+      </div>
+      <div class="grid grid--3" data-reveal>
+        {featuredTreatments.map((t) => <TreatmentCard treatment={t} />)}
+        <div class="card tcard" style="background:var(--cool-paper);box-shadow:none;justify-content:center">
+          <h3 class="tcard__title">{treatments.length - featuredTreatments.length} more treatments</h3>
+          <p class="tcard__desc">Teeth Scaling, Dental Filling, Tooth Extraction, Cosmetic Dentistry, Pediatric Dentistry and Mouth Ulcers.</p>
+          <a class="link-arrow" href="/treatments/">View all procedures <Icon name="arrow-right" size={16} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. About band -->
+  <section class="section section--paper" aria-labelledby="about-title">
+    <div class="container split">
+      <div class="stack" data-reveal>
+        <SectionHeading id="about-title" eyebrow={`Since ${clinic.established}`} title="About Shine Dental Care" />
+        <p>Established in {clinic.established} by {clinic.founder}, {clinic.name} in Lajpat Nagar 1, New Delhi, has been caring for smiles for {yearsLabel}.</p>
+        <p>We offer comprehensive, personalised dental care for patients from our neighbourhood, from across India and from abroad.</p>
+        <a class="link-arrow" href="/about/">About the clinic and our team <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <Picture src={placeholderImage.image} alt={placeholderImage.alt} formats={['avif', 'webp']} widths={[480, 800, 1200]}
+        sizes="(min-width: 1024px) 560px, 100vw" class="photo" loading="lazy" decoding="async" />
+    </div>
+  </section>
+
+  <!-- 5. Treatment Results -->
+  <section class="section" aria-labelledby="results-title">
+    <div class="container">
+      <div class="section-head-row">
+        <SectionHeading id="results-title" eyebrow="Before and after" title="Treatment Results" intro="Real results from patients treated at our clinic." />
+        <a class="link-arrow" href="/results/">See all results <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="grid grid--3" data-reveal>
+        {featuredResultIds.map((id) => results.find((r) => r.id === id)!).map((r) => <BeforeAfter item={r} sizes="(min-width: 1024px) 370px, 92vw" />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Patient stories (shared with /results/) -->
+  <PatientStories />
+
+  <!-- 7. FAQ -->
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container text-col" style="margin-inline:auto">
+      <SectionHeading id="faq-title" eyebrow="Questions" title="Frequently Asked Questions" intro="If you have any questions, you can check our frequently asked questions." />
+      <div style="margin-top:var(--space-6)">
+        <FaqList items={homeFaqs} />
+      </div>
+      <a class="link-arrow" href="/contact/#faq" style="margin-top:var(--space-4)">More questions <Icon name="arrow-right" size={16} /></a>
+    </div>
+  </section>
+
+  <!-- Visit us: address, hours, map and directions -->
+  <section class="section" id="visit" aria-labelledby="visit-title">
+    <div class="container split" style="align-items:start">
+      <div class="stack">
+        <SectionHeading id="visit-title" eyebrow="Visit us" title="Find the clinic" intro="Down the stairs from the street, in the basement of I-9, Lajpat Nagar 1." />
+        <p class="contact-list"><span class="contact-line"><Icon name="map-pin" size={18} /><span><AddressText /></span></span></p>
+        <dl class="hours-list">
+          {hoursRows.map((r) => (<div><dt>{r.days}</dt>{r.times.map((x) => <dd>{x}</dd>)}</div>))}
+        </dl>
+        <div class="btn-row">
+          <a class="btn" href={clinic.google.directionsUrl} target="_blank" rel="noopener" data-ev="click_directions"><Icon name="navigation" size={20} />Get directions<span class="sr-only"> (opens Google Maps directions)</span></a>
+          <a class="btn btn--secondary tnum" href={telHref(primaryPhone)} data-ev="click_call"><Icon name="phone" size={20} />{primaryPhone.display}</a>
+        </div>
+      </div>
+      <MapEmbed showButton={false} />
+    </div>
+  </section>
+
+  <!-- 8. Follow us -->
+  <section class="section section--paper section--tight" aria-labelledby="follow-title">
+    <div class="container follow">
+      <div class="stack" style="gap:var(--space-3)">
+        <span class="eyebrow">Follow us</span>
+        <h2 id="follow-title" style="font-size:24px">Smiles, tips and clinic updates</h2>
+        <p>{clinic.socialIntro}</p>
+      </div>
+      <SocialLinks size="lg" />
+    </div>
+  </section>
+
+  <!-- 9. CTA band (the one per page) -->
+  <CTABand />
+</BaseLayout>

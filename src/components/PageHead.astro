@@ -1,0 +1,31 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import Breadcrumbs from './Breadcrumbs.astro';
+import type { TreatmentGraphic } from '../data/treatment-graphics';
+interface Props { eyebrow?: string; title: string; intro?: string; crumbs: { name: string; path: string }[]; graphic?: TreatmentGraphic; }
+const { eyebrow, title, intro, crumbs, graphic } = Astro.props;
+const full = graphic ? await getImage({ src: graphic.image, width: 1536, format: 'webp', quality: 82 }) : null;
+---
+<header class:list={['page-head', { 'page-head--media': graphic }]}>
+  <div class="container page-head__grid">
+    <div class="page-head__inner">
+      <Breadcrumbs items={crumbs} />
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h1>{title}</h1>
+      <span class="rule" aria-hidden="true"></span>
+      {intro && <p class="page-head__intro">{intro}</p>}
+      <slot />
+    </div>
+    {graphic && full && (
+      <figure class="page-head__media">
+        <a class="page-head__zoom" href={full.src} target="_blank" rel="noopener">
+          <Picture src={graphic.image} alt={graphic.alt} formats={['avif', 'webp']} widths={[480, 720, 960, 1280]}
+            sizes="(min-width: 1240px) 700px, (min-width: 1024px) 56vw, 100vw"
+            class="page-head__img" loading="eager" fetchpriority="high" decoding="async" />
+          <span class="sr-only">(opens the full-size graphic)</span>
+        </a>
+        <figcaption class="page-head__caption">{graphic.caption ?? 'Illustration'}</figcaption>
+      </figure>
+    )}
+  </div>
+</header>

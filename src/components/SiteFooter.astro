@@ -1,0 +1,66 @@
+---
+/** Root Navy footer: the one fully dark area on every page. */
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+import EmailText from './EmailText.astro';
+import AddressText from './AddressText.astro';
+import { clinic, telHref, waHref } from '../data/clinic';
+import { treatments } from '../data/treatments';
+import { navItems } from '../data/site';
+import { hoursRows } from '../lib/hours';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer on-dark">
+  <div class="container footer__grid">
+    <div class="footer__col">
+      <Logo size={80} onDark tagline />
+      <address style="font-style:normal">
+        <a href={clinic.google.placeUrl} target="_blank" rel="noopener" data-ev="click_directions" style="display:inline-flex;gap:10px;min-height:44px;align-items:flex-start;padding-top:10px;text-decoration:none">
+          <Icon name="map-pin" size={18} class="footer-pin" />
+          <span><AddressText /><span class="sr-only"> (opens Google Maps)</span></span>
+        </a>
+      </address>
+      <div class="footer__contact">
+        {clinic.phones.map((p) => (
+          <a href={telHref(p)} data-ev="click_call"><Icon name="phone" size={18} /><span><span class="sr-only">Call </span>{p.display}</span></a>
+        ))}
+        <a href={waHref()} target="_blank" rel="noopener" data-ev="click_whatsapp"><Icon brand name="whatsapp" size={18} /><span>WhatsApp {clinic.whatsapp.display}</span></a>
+        <a href={`mailto:${clinic.email}`}><Icon name="mail" size={18} /><span><EmailText /></span></a>
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <h2 class="footer__head">Clinic hours</h2>
+      <dl class="footer__hours">
+        {hoursRows.map((r) => (<div><dt>{r.days}</dt>{r.times.map((t) => <dd>{t}</dd>)}</div>))}
+      </dl>
+      <h2 class="footer__head" style="margin-top:var(--space-4)">Follow us</h2>
+      <SocialLinks />
+      <a href={clinic.google.reviewUrl} target="_blank" rel="noopener" data-ev="click_review" style="display:inline-flex;align-items:center;gap:8px;min-height:44px"><Icon brand name="google" size={18} style="color:var(--signal-yellow)" />Review us on Google<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+
+    <div class="footer__col">
+      <h2 class="footer__head">Treatments</h2>
+      <ul class="footer__list" role="list">
+        {treatments.map((t) => <li><a href={`/treatments/${t.slug}/`}>{t.name}</a></li>)}
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h2 class="footer__head">Pages</h2>
+      <ul class="footer__list" role="list">
+        {navItems.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><a href="/contact/#book">Book an appointment</a></li>
+        <li><a href="/privacy/">Privacy notice</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© {year} {clinic.name}, {clinic.address.city}</span>
+    <span class="footer__estd">Estd. {clinic.established}</span>
+  </div>
+</footer>
+<style is:global>
+  .footer-pin { color: var(--signal-yellow); flex: none; margin-top: 3px; }
+</style>

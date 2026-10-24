@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import MediaPlaceholder from '../components/MediaPlaceholder.astro';
+import CTABand from '../components/CTABand.astro';
+import ClinicGallery from '../components/ClinicGallery.astro';
+import { clinic } from '../data/clinic';
+import { placeholderImage } from '../data/team';
+import TeamCarousel from '../components/TeamCarousel.astro';
+import { Picture } from 'astro:assets';
+import AddressText from '../components/AddressText.astro';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }];
+---
+<BaseLayout
+  title={`About Our Dental Clinic in Lajpat Nagar, New Delhi | ${clinic.shortName}`}
+  description={`${clinic.name} was established in ${clinic.established} by ${clinic.founder} in Lajpat Nagar 1, New Delhi. Meet the team and see inside the clinic.`}
+  crumbs={crumbs}
+>
+  <PageHead crumbs={crumbs} eyebrow={`Since ${clinic.established}`} title="About Shine Dental Care" />
+
+  <section class="section" aria-label="Our story">
+    <div class="container split" style="align-items:start">
+      <div class="prose" data-reveal>
+        <p>With over <strong>{clinic.founderExperienceYears} years of experience in dentistry</strong>, {clinic.founder} founded {clinic.name} in Lajpat Nagar 1, New Delhi, in {clinic.established}, with a vision to deliver quality dental care and a superior patient experience. The clinic has been caring for smiles for over a decade.</p>
+        <p>As a {clinic.founderTitle}, he brings extensive expertise in dental laboratory operations, treatment coordination and clinical team management. He works closely with our team of qualified consultant dentists to ensure a patient-centric approach, high standards of care and a seamless experience at every stage of treatment.</p>
+        <p>At {clinic.shortName}, we believe in providing comprehensive dental solutions that go beyond treatment alone. Our commitment to careful, personalised service has made us a trusted one-stop clinic for families across South Delhi, and for patients from across India and abroad.</p>
+        <p>That commitment to quality, precision and patient satisfaction continues to shape our mission. Explore our website for a glimpse into our world of dentistry, and feel free to reach out for any enquiries or appointments.</p>
+        <p style="font-family:var(--font-display);font-weight:500;font-size:20px;color:var(--root-navy)">{clinic.signOff}</p>
+      </div>
+      <Picture src={placeholderImage.image} alt={placeholderImage.alt} formats={['avif', 'webp']} widths={[480, 800, 1200]}
+        sizes="(min-width: 1024px) 560px, 100vw" class="photo" loading="lazy" decoding="async" />
+    </div>
+  </section>
+
+  <section class="section section--paper" id="team" aria-labelledby="team-title">
+    <div class="container">
+      <SectionHeading id="team-title" eyebrow="Our people" title="Our Professional Team" intro="Our team is dedicated to providing the highest quality of care in a comfortable environment." />
+      <div style="margin-top:var(--space-6)">
+        <TeamCarousel />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="clinic-tour" aria-labelledby="inside-title">
+    <div class="container">
+      <div class="section-head-row">
+        <SectionHeading id="inside-title" eyebrow="The clinic" title="Inside the clinic" intro={`Reception, waiting area and treatment rooms at ${clinic.address.full}.`} />
+      </div>
+      <ClinicGallery />
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>

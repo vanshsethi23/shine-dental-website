@@ -1,0 +1,6 @@
+---
+/** The clinic email, allowed to wrap only at the "@" (never mid-word). */
+import { clinic } from '../data/clinic';
+const [user, domain] = clinic.email.split('@');
+---
+<span class="nobreak">{user}</span><wbr /><span class="nobreak">@{domain}</span>

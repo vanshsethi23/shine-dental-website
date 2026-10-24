@@ -1,0 +1,14 @@
+node_modules/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+verification/lighthouse/*.json
+dist/
+.vercel/
+# Large source media: the web-ready versions live in public/media/
+inputs/hero-video.mov
+inputs/logo-animation.mp4
+# Test screenshots: regenerate with npm run verify:screens
+verification/screenshots/

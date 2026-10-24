@@ -1,0 +1,6 @@
+/* Shine Dental webfonts.
+   No binaries were supplied with the brand pack, so both families are pulled
+   from Google Fonts (the same cuts named in the typography sheet).
+   Poppins ships a genuine Devanagari cut — that is why it was chosen — and
+   Noto Sans Devanagari is loaded for Hindi body copy set in Inter contexts. */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap");

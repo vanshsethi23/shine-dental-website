@@ -1,0 +1,25 @@
+# Rebuilds the live site once a day so the Google rating, review count and
+# latest reviews (fetched at build time from the Places API) stay current.
+#
+# Setup (once):
+#  1. In Netlify (Site configuration > Build & deploy > Build hooks) or
+#     Cloudflare Pages (Settings > Builds > Deploy hooks), create a build hook.
+#  2. In GitHub (Settings > Secrets and variables > Actions), add a secret
+#     named BUILD_HOOK_URL with that URL.
+#  3. Make sure GOOGLE_PLACES_API_KEY and GOOGLE_PLACE_ID are set in the
+#     hosting provider's environment variables.
+name: Refresh Google reviews
+on:
+  schedule:
+    - cron: '30 0 * * *' # 06:00 IST every day
+  workflow_dispatch: {}
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger a production rebuild
+        env:
+          BUILD_HOOK_URL: ${{ secrets.BUILD_HOOK_URL }}
+        run: |
+          if [ -z "$BUILD_HOOK_URL" ]; then echo "BUILD_HOOK_URL secret is not set; skipping."; exit 0; fi
+          curl -fsS -X POST "$BUILD_HOOK_URL"

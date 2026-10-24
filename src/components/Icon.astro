@@ -1,0 +1,50 @@
+---
+/**
+ * Inline SVG icon, read from disk at build time (only the icons used ship).
+ * - Default: Lucide (outline, 2px, round caps, currentColor). SUBSTITUTION:
+ *   the brand pack has no icon set; see design-system/readme.md.
+ * - `brand`: official brand glyphs (WhatsApp, Instagram, Facebook, YouTube,
+ *   LinkedIn, Google) from Bootstrap Icons (MIT), filled with currentColor.
+ * Decorative unless `label` is given.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  name: string;
+  size?: number;
+  label?: string;
+  brand?: boolean;
+  class?: string;
+  style?: string;
+}
+const { name, size = 20, label, brand = false, class: className, style } = Astro.props;
+
+const key = (brand ? 'bi:' : 'lu:') + name;
+const cache: Map<string, string> = ((globalThis as any).__iconCache ??= new Map());
+let inner = cache.get(key);
+if (inner === undefined) {
+  const file = brand
+    ? path.join(process.cwd(), 'node_modules', 'bootstrap-icons', 'icons', `${name}.svg`)
+    : path.join(process.cwd(), 'node_modules', 'lucide-static', 'icons', `${name}.svg`);
+  const raw = fs.readFileSync(file, 'utf8');
+  inner = raw.replace(/<!--[\s\S]*?-->/g, '').replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/\s*\n\s*/g, '');
+  cache.set(key, inner);
+}
+const svgProps = brand
+  ? { viewBox: '0 0 16 16', fill: 'currentColor' }
+  : { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  {...svgProps}
+  class:list={['icon', { 'icon--brand': brand }, className]}
+  style={style}
+  aria-hidden={label ? undefined : 'true'}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  focusable="false"
+  set:html={inner}
+/>

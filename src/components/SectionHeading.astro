@@ -1,0 +1,12 @@
+---
+interface Props { eyebrow?: string; title: string; intro?: string; align?: 'left' | 'center'; level?: 'h1' | 'h2'; id?: string; rule?: boolean; }
+const { eyebrow, title, intro, align = 'left', level = 'h2', id, rule = true } = Astro.props;
+const H = level;
+---
+<div class:list={['section-heading', { 'section-heading--center': align === 'center' }]}>
+  {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+  <H id={id}>{title}</H>
+  {rule && <span class="rule" aria-hidden="true"></span>}
+  {intro && <p class="section-heading__intro">{intro}</p>}
+  <slot />
+</div>

@@ -1,0 +1,34 @@
+:root{
+  --font-display:"Poppins","Noto Sans Devanagari",system-ui,sans-serif; /* headings, signage, wordmark */
+  --font-body:"Inter","Noto Sans Devanagari",system-ui,sans-serif; /* body, forms, web copy */
+  --font-devanagari:"Noto Sans Devanagari","Poppins",sans-serif;
+
+  --weight-body:400; /* @kind font */
+  --weight-medium:500; /* @kind font */
+  --weight-semibold:600; /* @kind font */
+  --weight-bold:700; /* @kind font */
+
+  /* Roles, verbatim from the typography sheet */
+  --size-signage:28px; /* @kind font */
+  --lh-signage:1.1; /* @kind other */
+  --ls-signage:0.06em; /* @kind other */
+  --size-display:46px; /* @kind font */
+  --lh-display:1.15; /* @kind other */
+  --ls-display:-0.015em; /* @kind other */
+  --size-headline:32px; /* @kind font */
+  --lh-headline:1.15; /* @kind other */
+  --ls-headline:-0.015em; /* @kind other */
+  --size-subhead:20px; /* @kind font */
+  --lh-subhead:1.35; /* @kind other */
+  --ls-subhead:0; /* @kind other */
+  --size-body-lg:17px; /* @kind font */
+  --size-body:16px; /* @kind font */
+  --lh-body:1.6; /* @kind other */
+  --size-caption:13px; /* @kind font */
+  --lh-caption:1.45; /* @kind other */
+  --size-label:12px; /* @kind font */
+  --ls-label:0.08em; /* @kind other */
+
+  --measure-body:62ch; /* @kind other */ /* max characters per line for body copy */
+  --numeric-figures:tabular-nums; /* @kind other */
+}

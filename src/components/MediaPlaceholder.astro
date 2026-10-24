@@ -1,0 +1,13 @@
+---
+/** Honest stand-in for clinic photography. The caption is the photographer's brief. */
+import Icon from './Icon.astro';
+interface Props { caption: string; ratio?: string; label?: string; class?: string; }
+const { caption, ratio = '16 / 9', label = 'Photograph to be added', class: cls } = Astro.props;
+---
+<figure class:list={['media-ph', cls]} style={`aspect-ratio:${ratio}`} role="img" aria-label={`${label}: ${caption}`}>
+  <span class="media-ph__inner" aria-hidden="true">
+    <Icon name="image" size={26} />
+    <span class="media-ph__label">{label}</span>
+    <span class="media-ph__caption">{caption}</span>
+  </span>
+</figure>

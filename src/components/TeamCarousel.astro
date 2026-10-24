@@ -1,0 +1,68 @@
+---
+/**
+ * "Our Professional Team": a horizontal row of portrait cards with the
+ * founder highlighted in the middle (taller card, Shine Blue panel, star badge).
+ * Scroll-snap row: swipe on phones, arrow buttons on desktop; works without
+ * JS (the row simply scrolls). On load the founder card is centred.
+ */
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { team } from '../data/team';
+import { clinic } from '../data/clinic';
+---
+<div class="team" data-team>
+  <div class="team__nav" aria-hidden="false">
+    <button class="team__arrow" type="button" data-team-prev aria-label="Previous team members" hidden><Icon name="arrow-left" size={20} /></button>
+    <button class="team__arrow" type="button" data-team-next aria-label="Next team members" hidden><Icon name="arrow-right" size={20} /></button>
+  </div>
+  <ul class="team__row" role="list" data-team-row tabindex="0" aria-label="Team members, scroll sideways to see more">
+    {team.map((m) => (
+      <li class:list={['tm', { 'tm--featured': m.featured }]} data-featured={m.featured ? '' : undefined}>
+        <figure class="tm__card">
+          <div class="tm__photo">
+            <Picture src={m.photo} alt={`Portrait of ${m.name}, ${m.role}`} formats={['avif', 'webp']}
+              widths={[280, 420, 560].filter((w) => w <= m.photo.width)} sizes="(min-width: 1024px) 230px, 62vw"
+              loading="lazy" decoding="async" />
+            {m.featured && <span class="tm__star" aria-hidden="true"><Icon name="star" size={18} /></span>}
+          </div>
+          <figcaption class="tm__info">
+            {m.featured && <span class="tm__badge">{m.role}</span>}
+            <h3 class="tm__name">{m.name}</h3>
+            {!m.featured && <span class="tm__role">{m.role}</span>}
+            {m.credentials && <span class="tm__cred">{m.credentials}</span>}
+            {m.featured && <>
+              <span class="tm__cred tm__cred--on-blue">Founded {clinic.name} in {clinic.established}</span>
+              <span class="tm__facts"><span>{clinic.founderExperienceYears}+ years in dentistry</span><span>Head Dental Technician, Sethi Dental Lab</span></span>
+            </>}
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-team]').forEach((root) => {
+    const row = root.querySelector<HTMLElement>('[data-team-row]')!;
+    const prev = root.querySelector<HTMLButtonElement>('[data-team-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-team-next]')!;
+    prev.hidden = next.hidden = false;
+    const step = () => (row.querySelector<HTMLElement>('.tm')?.offsetWidth ?? 240) + 24;
+    const smooth = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    prev.addEventListener('click', () => row.scrollBy({ left: -step(), behavior: smooth as ScrollBehavior }));
+    next.addEventListener('click', () => row.scrollBy({ left: step(), behavior: smooth as ScrollBehavior }));
+    const sync = () => {
+      prev.disabled = row.scrollLeft <= 4;
+      next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+    };
+    row.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    // Start with the founder centred.
+    const f = row.querySelector<HTMLElement>('[data-featured]');
+    if (f && row.scrollWidth > row.clientWidth) {
+      const r = row.getBoundingClientRect(), c = f.getBoundingClientRect();
+      row.scrollLeft += c.left - r.left - (r.width - c.width) / 2;
+    }
+    sync();
+    window.addEventListener('resize', sync);
+  });
+</script>

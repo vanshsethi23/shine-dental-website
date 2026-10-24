@@ -1,0 +1,135 @@
+---
+/**
+ * Home hero with scroll-to-reveal video.
+ * Adapted from the 21st.dev "scroll-expansion-hero" (Next.js + Framer Motion)
+ * and rebuilt in Astro + CSS without scroll-jacking: the page scrolls
+ * normally; a pinned stage maps scroll position (0 to 1, the CSS var --p) to
+ *   - the video card growing from a card under the text to the full stage,
+ *   - "Your Smile," and "Our Passion" sliding apart, and the text fading out,
+ *   - the navy scrim lifting off the video.
+ * Text sits on Root Navy (or a navy scrim over the video) so white text and
+ * the white primary button stay high-contrast throughout.
+ *
+ * - prefers-reduced-motion or no JS: a plain stacked layout (text, then the
+ *   video card) with no pinning and no autoplay.
+ * - Video: kept portrait (9:16), exactly as filmed, never cropped: the card
+ *   grows into a tall portrait frame centred on the stage. preload="none".
+ *   Screens 768px+ get the 1080x1920 encode, phones 720x1280. Desktop starts playing after page load; phones only once
+ *   the visitor starts scrolling the reveal. Never with data-saver. A
+ *   Pause/Play button is always available (WCAG 2.2.2).
+ */
+import { getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import OpenStatus from './OpenStatus.astro';
+import posterTall from '../assets/clinic/hero-poster.jpg';
+import { clinic, primaryPhone, telHref } from '../data/clinic';
+
+interface Props { rating: number; reviewsUrl: string; }
+const { rating, reviewsUrl } = Astro.props;
+
+const pTall = await getImage({ src: posterTall, width: 720, format: 'webp', quality: 72 });
+const [taglineA, taglineB] = (() => {
+  const i = clinic.tagline.indexOf(', ');
+  return i > -1 ? [clinic.tagline.slice(0, i + 1), clinic.tagline.slice(i + 2)] : [clinic.tagline, ''];
+})();
+const label = `Video tour of ${clinic.name}: from the street outside, down to reception and into the treatment rooms. No sound.`;
+---
+<section class="xhero" aria-labelledby="hero-title" data-xhero>
+  <div class="xhero__stage">
+    <div class="xhero__media" data-xhero-media>
+      <video class="xhero__video" poster={pTall.src} preload="none" muted loop playsinline
+        aria-label={label} width="720" height="1280">
+        <source src="/media/hero/clinic-tour-1080p.webm" type="video/webm" media="(min-width: 768px)" />
+        <source src="/media/hero/clinic-tour-1080p.mp4" type="video/mp4" media="(min-width: 768px)" />
+        <source src="/media/hero/clinic-tour-720p.webm" type="video/webm" />
+        <source src="/media/hero/clinic-tour-720p.mp4" type="video/mp4" />
+      </video>
+      <span class="xhero__scrim" aria-hidden="true"></span>
+    </div>
+
+    <div class="xhero__content on-dark" data-xhero-content>
+      <div class="container xhero__inner">
+        <span class="eyebrow">Lajpat Nagar 1, New Delhi · Since {clinic.established}</span>
+        <h1 id="hero-title" class="xhero__title">
+          <span class="xhero__w xhero__w--a">{taglineA}</span>{' '}
+          <span class="xhero__w xhero__w--b">{taglineB}</span>
+        </h1>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="xhero__intro">A complete dental clinic in Lajpat Nagar 1, New Delhi. From routine check-ups and fillings to dental implants and full mouth rehabilitation, all under one roof.</p>
+        <div class="xhero__actions">
+          <a class="btn btn--lg btn--on-blue" href="/contact/#book"><Icon name="calendar-check" size={20} />Book an appointment</a>
+          <a class="btn btn--lg btn--ghost-on-blue" href="/treatments/">Explore services</a>
+        </div>
+        <div class="xhero__meta">
+          <a class="xhero__link" href={telHref(primaryPhone)} data-ev="click_call"><Icon name="phone" size={18} /><span><span class="sr-only">Call </span>{primaryPhone.display}</span></a>
+          <a class="xhero__link" href={reviewsUrl} target="_blank" rel="noopener" data-ev="click_review"><Icon name="star" size={18} class="xhero__star" /><span>{rating.toFixed(1)} on Google<span class="sr-only"> (rating out of 5, opens Google in a new tab)</span></span></a>
+          <OpenStatus />
+        </div>
+        <p class="xhero__note">Send a booking request any time. We confirm during clinic hours.</p>
+      </div>
+    </div>
+
+    <p class="xhero__hint" aria-hidden="true">Scroll to look inside the clinic <Icon name="chevron-down" size={18} /></p>
+    <p class="xhero__caption" aria-hidden="true">Inside the clinic</p>
+    <button class="xhero__toggle" type="button" data-xhero-toggle hidden>
+      <span data-when="playing"><Icon name="pause" size={18} />Pause video</span>
+      <span data-when="paused"><Icon name="play" size={18} />Play video</span>
+    </button>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-xhero]');
+  const video = root?.querySelector('video');
+  const toggle = root?.querySelector<HTMLButtonElement>('[data-xhero-toggle]');
+  const content = root?.querySelector<HTMLElement>('[data-xhero-content]');
+  if (root && video && toggle && content) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wide = window.matchMedia('(min-width: 768px)');
+    const saveData = (navigator as any).connection?.saveData === true;
+
+    // Play / pause control, always available.
+    toggle.hidden = false;
+    const sync = () => root.classList.toggle('is-playing', !video.paused);
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    let userPaused = false;
+    toggle.addEventListener('click', () => {
+      if (video.paused) { userPaused = false; video.play().catch(() => {}); } else { userPaused = true; video.pause(); }
+    });
+    let started = false;
+    const start = () => {
+      if (started || reduce || saveData || userPaused) return;
+      started = true;
+      video.muted = true;
+      video.play().catch(() => { started = false; });
+    };
+    if (wide.matches) {
+      const later = () => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 1200));
+      if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+    }
+
+    // Scroll-linked reveal (natural scrolling; no wheel/touch interception).
+    if (!reduce) {
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const r = root.getBoundingClientRect();
+        const stage = root.firstElementChild as HTMLElement;
+        const stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
+        const travel = r.height - stage.offsetHeight;
+        const p = travel > 0 ? Math.min(1, Math.max(0, (stickyTop - r.top) / travel)) : 0;
+        root.style.setProperty('--p', p.toFixed(4));
+        const faded = p > 0.45;
+        root.classList.toggle('is-revealed', faded);
+        content.inert = faded;
+        if (p > 0.02) start();
+        root.classList.toggle('is-scrolled', p > 0.06);
+      };
+      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+    sync();
+  }
+</script>

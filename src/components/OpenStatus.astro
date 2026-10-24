@@ -1,0 +1,46 @@
+---
+/**
+ * "Open now" / "Closed now, opens at ..." computed in the browser in
+ * Asia/Kolkata time from clinic.hours. Server renders the neutral span.
+ */
+import Icon from './Icon.astro';
+import { hoursSpan, hoursForClient } from '../lib/hours';
+---
+<span class="badge" data-open-status data-hours={JSON.stringify(hoursForClient)}>
+  <Icon name="clock" size={16} /><span data-open-text>{hoursSpan}</span>
+</span>
+
+<script>
+  const el = document.querySelector<HTMLElement>('[data-open-status]');
+  if (el) {
+    try {
+      const h = JSON.parse(el.dataset.hours || '{}') as { tz: string; days: number[]; sessions: [string, string][] };
+      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: h.tz, weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+      const get = (t: string) => parts.find((p) => p.type === t)?.value || '';
+      const dayIdx = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(get('weekday')) + 1;
+      const mins = Number(get('hour')) * 60 + Number(get('minute'));
+      const toMin = (s: string) => { const [a, b] = s.split(':').map(Number); return a * 60 + b; };
+      const fmt = (s: string) => { const [a, b] = s.split(':').map(Number); return `${a % 12 || 12}:${String(b).padStart(2, '0')} ${a >= 12 ? 'pm' : 'am'}`; };
+      const dayName = (d: number) => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][d - 1];
+      const openToday = h.days.includes(dayIdx);
+      const current = openToday ? h.sessions.find(([o, c]) => mins >= toMin(o) && mins < toMin(c)) : undefined;
+      const text = el.querySelector('[data-open-text]');
+      if (current && text) {
+        text.textContent = `Open now, until ${fmt(current[1])}`;
+        el.classList.add('badge--success');
+      } else if (text) {
+        let label = '';
+        const later = openToday ? h.sessions.find(([o]) => mins < toMin(o)) : undefined;
+        if (later) label = `today at ${fmt(later[0])}`;
+        else {
+          for (let i = 1; i <= 7; i++) {
+            const d = ((dayIdx - 1 + i) % 7) + 1;
+            if (h.days.includes(d)) { label = `${i === 1 ? 'tomorrow' : dayName(d)} at ${fmt(h.sessions[0][0])}`; break; }
+          }
+        }
+        text.textContent = `Closed now, opens ${label}`;
+        el.classList.add('badge--caution');
+      }
+    } catch { /* keep the neutral server-rendered text */ }
+  }
+</script>

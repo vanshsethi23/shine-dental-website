@@ -1,0 +1,27 @@
+---
+/** The single full-bleed blue booking band allowed per page. */
+import Icon from './Icon.astro';
+import { primaryPhone, telHref } from '../data/clinic';
+interface Props { eyebrow?: string; title?: string; intro?: string; bookHref?: string; bookLabel?: string; callLabel?: string; }
+const {
+  eyebrow = 'Ready when you are',
+  title = "Let's Start Your Smile Journey With Us.",
+  intro = "Booking your next visit is simple. Fill out the form and we'll confirm your appointment shortly.",
+  bookHref = '/contact/#book',
+  bookLabel = 'Book an appointment',
+  callLabel = 'Call the clinic',
+} = Astro.props;
+---
+<section class="cta-band on-dark" aria-labelledby="cta-title">
+  <div class="container cta-band__inner">
+    <div class="cta-band__copy">
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 id="cta-title">{title}</h2>
+      <p>{intro}</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--lg btn--on-blue" href={bookHref}><Icon name="calendar-check" size={20} />{bookLabel}</a>
+      <a class="btn btn--lg btn--ghost-on-blue" href={telHref(primaryPhone)} data-ev="click_call"><Icon name="phone" size={20} />{callLabel}</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+/**
+ * "Inside the clinic" photo gallery: an expanding-panel strip on wider
+ * screens (hover or keyboard focus widens a panel), a swipeable row on
+ * phones. Adapted from a 21st.dev image-gallery component and rebuilt in
+ * Astro + CSS (no React), with real clinic photos through Astro's image
+ * pipeline (AVIF/WebP, explicit sizes, lazy-loaded).
+ */
+import { Picture, getImage } from 'astro:assets';
+import { clinicPhotos } from '../data/team';
+const items = await Promise.all(
+  clinicPhotos.map(async (p) => ({ ...p, full: await getImage({ src: p.image, width: 1600, format: 'webp', quality: 80 }) })),
+);
+---
+<ul class="gallery" role="list" aria-label="Photographs of the clinic">
+  {items.map((p, i) => (
+    <li class="gallery__item">
+      <a class="gallery__link" href={p.full.src} target="_blank" rel="noopener">
+        <Picture src={p.image} alt={p.alt} formats={['avif', 'webp']} widths={[480, 800, 1200]}
+          sizes="(min-width: 768px) 760px, 82vw" class="gallery__img" loading="lazy" decoding="async" />
+        <span class="gallery__label" aria-hidden="true">{p.title}</span>
+        <span class="sr-only">(opens the full photo)</span>
+      </a>
+    </li>
+  ))}
+</ul>

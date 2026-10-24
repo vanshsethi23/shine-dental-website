@@ -1,0 +1,22 @@
+---
+/** Badge + typographic wordmark. Never on Shine Blue; on navy it sits on a white disc. No shadow, no crop. */
+import { Picture } from 'astro:assets';
+/* Tight crop: the original PNG has a transparent margin (badge = middle 79%). */
+import badge from '../assets/logo-badge-tight.png';
+import { clinic } from '../data/clinic';
+
+interface Props { size?: number; href?: string; onDark?: boolean; tagline?: boolean; /** Phones: the once-per-session logo animation plays here. */ animate?: boolean; }
+const { size = 48, href = '/', onDark = false, tagline = false, animate = false } = Astro.props;
+const imgSize = size;
+---
+<a href={href} class="logo">
+  <span class:list={[{ 'logo__disc': onDark, 'badge-anim badge-anim--header': animate }]}>
+    {animate && <svg class="badge-anim__ring" viewBox="0 0 500 500" aria-hidden="true" focusable="false"><circle cx="250" cy="250" r="213" /></svg>}
+    <Picture src={badge} widths={[imgSize, imgSize * 2]} sizes={`${imgSize}px`} formats={['avif', 'webp']}
+      width={imgSize} height={imgSize} alt="" class:list={['logo__img', { 'badge-anim__img': animate }]} style={`width:${imgSize}px;height:${imgSize}px`} loading="eager" decoding="async" />
+  </span>
+  <span class="logo__words">
+    <span class="logo__name">{clinic.shortName}</span>
+    <span class="logo__sub">{tagline ? clinic.tagline : '& Implant Centre'}</span>
+  </span>
+</a>

@@ -1,0 +1,27 @@
+---
+/**
+ * Google Maps embed + "Get directions". The iframe is lazy-loaded, so it is
+ * only fetched when scrolled near (Google may set cookies once it loads; see
+ * the privacy notice). Without the iframe the directions link still works.
+ */
+import Icon from './Icon.astro';
+import { clinic } from '../data/clinic';
+interface Props { ratio?: string; showButton?: boolean; }
+const { ratio = '4 / 3', showButton = true } = Astro.props;
+---
+<div class="map-embed">
+  <div class="map-embed__frame" style={`aspect-ratio:${ratio}`}>
+    <iframe
+      src={clinic.google.mapEmbedUrl}
+      title={`Google Map showing ${clinic.name}, ${clinic.address.full}`}
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+  </div>
+  {showButton && (
+    <a class="btn btn--block" href={clinic.google.directionsUrl} target="_blank" rel="noopener" data-ev="click_directions">
+      <Icon name="navigation" size={20} />Get directions<span class="sr-only"> (opens Google Maps directions)</span>
+    </a>
+  )}
+</div>

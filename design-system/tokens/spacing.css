@@ -1,0 +1,20 @@
+/* 4px base. Not specified in the supplied pack — added so components share one rhythm. */
+:root{
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:24px;
+  --space-6:32px;
+  --space-7:48px;
+  --space-8:64px;
+  --space-9:96px;
+  --space-10:128px;
+
+  --gutter-page:24px;      /* mobile page inset */
+  --gutter-page-lg:48px;   /* desktop page inset */
+  --container-max:1200px;
+  --container-text:720px;
+  --section-y:96px;        /* vertical rhythm between marketing sections */
+  --section-y-tight:64px;
+}

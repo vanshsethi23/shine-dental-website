@@ -1,0 +1,86 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import CTABand from '../components/CTABand.astro';
+import { clinic } from '../data/clinic';
+import { impact, heroPhoto, campGroups, pledges } from '../data/outreach';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Community Outreach', path: '/community-outreach/' }];
+const full = async (img: ImageMetadata) => (await getImage({ src: img, width: Math.min(1600, img.width), format: 'webp', quality: 80 })).src;
+const groups = await Promise.all(campGroups.map(async (g) => ({
+  ...g,
+  camps: await Promise.all(g.camps.map(async (c) => ({ ...c, photos: await Promise.all(c.photos.map(async (p) => ({ ...p, href: await full(p.image) }))) }))),
+})));
+---
+<BaseLayout
+  title={`Community Outreach: Free Dental Camps in Delhi | ${clinic.shortName}`}
+  description={`Free dental check-up camps by ${clinic.name} at temples and schools in Lajpat Nagar and East of Kailash, New Delhi. Partner with us to bring a camp to your community.`}
+  crumbs={crumbs}
+>
+  <PageHead crumbs={crumbs} eyebrow="Community outreach" title="Giving Back to the Community"
+    intro="We believe quality dental care should extend beyond clinic walls. Our outreach programs bring dental health awareness and free check-ups to those who need it most."
+    graphic={{ ...heroPhoto, caption: 'Shri Ram Katha Mahotsav camp, Jal Vihar' }} />
+
+  <section class="section section--paper section--tight" aria-labelledby="impact-title">
+    <div class="container impact">
+      <div class="section-heading">
+        <span class="eyebrow">Our impact</span>
+        <h2 id="impact-title">Making a Measurable Difference</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <dl class="impact__stats">
+        {impact.map((s) => <div class="stat"><dt class="stat__label">{s.label}</dt><dd class="stat__value">{s.value}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="programs-title">
+    <div class="container">
+      <SectionHeading id="programs-title" eyebrow="Our programs" title="Community Initiatives"
+        intro="From temple dental camps to urban school programs, we are committed to improving oral health across communities." />
+
+      <div class="camp-intro">
+        <div class="prose">
+          <h3 class="camp-intro__title">Free Dental Camps</h3>
+          <p>Our doctors and dental team regularly organise free dental check-up camps in underserved areas across Delhi NCR. These camps provide free oral screenings, basic care, fluoride applications and dental health education at no cost to participants.</p>
+          <p>Each camp is equipped with portable dental equipment, sterilised instruments and educational materials in Hindi and English. Patients requiring advanced treatments receive subsidised referrals to our clinic.</p>
+        </div>
+        <ul class="pledges" role="list">
+          {pledges.map((p) => <li><span class="pledges__icon" aria-hidden="true"><Icon name={p.icon} size={22} /></span>{p.text}</li>)}
+        </ul>
+      </div>
+
+      {groups.map((g) => (
+        <div class="camp-group">
+          <h3 class="camp-group__title"><span class="pledges__icon" aria-hidden="true"><Icon name={g.icon} size={20} /></span>{g.title}</h3>
+          {g.camps.map((c) => (
+            <article class="camp">
+              <header class="camp__head">
+                <h4 class="camp__name">{c.name}</h4>
+                <p class="camp__meta"><Icon name="map-pin" size={16} />{c.place}{c.date && <><span aria-hidden="true">·</span><Icon name="calendar-check" size={16} />{c.date}</>}</p>
+              </header>
+              <ul class:list={['camp__photos', { 'camp__photos--two': c.photos.length === 2 }]} role="list">
+                {c.photos.map((p) => (
+                  <li>
+                    <a href={p.href} target="_blank" rel="noopener" class="camp__photo">
+                      <Picture src={p.image} alt={p.alt} formats={['avif', 'webp']} widths={[360, 540, 720].filter((w) => w <= p.image.width)}
+                        sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw" loading="lazy" decoding="async" />
+                      <span class="sr-only">(opens the full photo)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CTABand eyebrow="Partner with us" title="Partner with Us in Giving Back"
+    intro="Are you an organisation, school, or community group that could benefit from a dental outreach programme? Reach out and let's work together to improve oral health where it's needed most."
+    bookLabel="Book consultation" callLabel="Call" />
+</BaseLayout>

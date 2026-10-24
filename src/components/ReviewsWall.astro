@@ -1,0 +1,90 @@
+---
+/**
+ * "What our patients say": scrolling columns of real Google reviews.
+ * Adapted from the 21st.dev "testimonials-columns-1" (React + Motion) and
+ * rebuilt as CSS animation:
+ *  - columns drift upward at different speeds and loop seamlessly
+ *    (the second copy of each list is aria-hidden and inert);
+ *  - pauses on hover or keyboard focus, and a Pause button stops it (WCAG 2.2.2);
+ *  - prefers-reduced-motion: a still grid with every review shown once.
+ * Reviews are quoted verbatim (data-verbatim), so the banned-word check skips them.
+ * Avatars are initial letters, as on Google; no stock photos of real reviewers.
+ */
+import Icon from './Icon.astro';
+import type { Review } from '../data/reviews';
+
+interface Props { reviews: Review[]; reviewsUrl: string; columns?: number; }
+const { reviews, reviewsUrl, columns = 3 } = Astro.props;
+
+const list = reviews.filter((r) => !r.placeholder);
+const cols: Review[][] = Array.from({ length: columns }, () => []);
+list.forEach((r, i) => cols[i % columns].push(r));
+const durations = [46, 58, 52];
+
+const now = new Date();
+const relative = (iso: string | null) => {
+  if (!iso) return '';
+  const d = new Date(iso + (iso.length === 10 ? 'T00:00:00Z' : ''));
+  const months = (now.getUTCFullYear() - d.getUTCFullYear()) * 12 + (now.getUTCMonth() - d.getUTCMonth());
+  if (months < 1) return 'this month';
+  if (months < 12) return `${months} month${months === 1 ? '' : 's'} ago`;
+  const years = Math.floor(months / 12);
+  return years === 1 ? 'a year ago' : `${years} years ago`;
+};
+const tones = ['var(--shine-blue)', 'var(--root-navy)', 'var(--shine-blue-hover)'];
+const toneFor = (name: string) => tones[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % tones.length];
+const initial = (name: string) => (name.trim()[0] ?? '?').toUpperCase();
+---
+<div class="rw" data-rw>
+  <div class="rw__cols">
+    {cols.map((col, ci) => (
+      <div class:list={['rw__col', { 'rw__col--md': ci === 1, 'rw__col--lg': ci >= 2 }]} style={`--dur:${durations[ci % durations.length]}s`}>
+        <div class="rw__track">
+          {[0, 1].map((copy) => (
+            <ul class="rw__list" role="list" aria-hidden={copy === 1 ? 'true' : undefined} inert={copy === 1 ? true : undefined}>
+              {col.map((r) => (
+                <li>
+                  <figure class="rw-card">
+                    <figcaption class="rw-card__by">
+                      <span class="rw-card__avatar" style={`background:${toneFor(r.author)}`} aria-hidden="true">{initial(r.author)}</span>
+                      <span class="rw-card__who">
+                        {r.authorUrl ? <a class="rw-card__name" href={r.authorUrl} rel="noopener nofollow" target="_blank">{r.author}</a> : <span class="rw-card__name">{r.author}</span>}
+                        <span class="rw-card__meta"><Icon brand name="google" size={12} /> Google review</span>
+                      </span>
+                    </figcaption>
+                    <div class="rw-card__rating">
+                      {r.rating && (
+                        <span class="rw-stars" role="img" aria-label={`Rated ${r.rating} out of 5`}>
+                          {Array.from({ length: 5 }).map((_, i) => <Icon name="star" size={16} class={i < (r.rating ?? 0) ? 'is-on' : ''} />)}
+                        </span>
+                      )}
+                      <span class="rw-card__date">{relative(r.date)}</span>
+                    </div>
+                    <blockquote class="rw-card__text" data-verbatim>{r.text}{r.truncated && <span aria-hidden="true"> …</span>}</blockquote>
+                    {r.truncated && <a class="rw-card__more" href={reviewsUrl} target="_blank" rel="noopener">Read the full review on Google<span class="sr-only"> (opens in a new tab)</span></a>}
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+  <button class="rw__toggle btn btn--sm btn--secondary" type="button" data-rw-toggle hidden aria-pressed="false">
+    <span data-when="running"><Icon name="pause" size={16} />Pause scrolling</span>
+    <span data-when="paused"><Icon name="play" size={16} />Resume scrolling</span>
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rw]').forEach((root) => {
+    const btn = root.querySelector<HTMLButtonElement>('[data-rw-toggle]');
+    if (!btn || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      const paused = root.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed', String(paused));
+    });
+  });
+</script>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import CTABand from '../components/CTABand.astro';
+import { clinic } from '../data/clinic';
+import { whyIntro, whyCards } from '../data/why-choose-us';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Why Choose Us', path: '/why-choose-us/' }];
+---
+<BaseLayout
+  title={`Why Choose Us | Dental Clinic in Lajpat Nagar, New Delhi | ${clinic.shortName}`}
+  description={`Why patients across South Delhi choose ${clinic.name}: easy booking, a convenient Lajpat Nagar location, specialist dentists, strict sterilization and care for the whole family.`}
+  crumbs={crumbs}
+>
+  <PageHead crumbs={crumbs} eyebrow="Why choose us" title="Why Patients Trust Shine">
+    <div class="prose why-intro">
+      {whyIntro.map((p) => <p>{p}</p>)}
+    </div>
+  </PageHead>
+
+  <section class="section section--paper" aria-labelledby="why-cards-title">
+    <div class="container">
+      <h2 id="why-cards-title" class="sr-only">What you can expect</h2>
+      <ul class="why-grid" role="list" data-reveal>
+        {whyCards.map((c, i) => (
+          <li class="card why-card">
+            <span class="why-card__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="why-card__icon" aria-hidden="true"><Icon name={c.icon} size={24} /></span>
+            <h3 class="why-card__title">{c.title}</h3>
+            {c.text.map((t) => <p class="why-card__text">{t}</p>)}
+            {c.link && <a class="link-arrow why-card__link" href={c.link.href}>{c.link.label} <Icon name="arrow-right" size={16} /></a>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>

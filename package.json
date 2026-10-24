@@ -1,0 +1,38 @@
+{
+  "name": "shine-dental-care-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-facts.mjs",
+    "preview": "astro preview",
+    "check:facts": "node scripts/check-facts.mjs",
+    "media": "node scripts/export-media.mjs",
+    "verify:links": "node scripts/verify/links.mjs",
+    "verify:jsonld": "node scripts/verify/jsonld.mjs",
+    "verify:axe": "node scripts/verify/axe.mjs",
+    "verify:screens": "node scripts/verify/screenshots.mjs",
+    "verify:form": "node scripts/verify/form.mjs",
+    "verify:lighthouse": "node scripts/verify/lighthouse.mjs",
+    "verify": "npm run check:facts && npm run verify:links && npm run verify:jsonld && npm run verify:axe && npm run verify:form && npm run verify:screens && npm run verify:lighthouse"
+  },
+  "dependencies": {
+    "astro": "^7.4.2",
+    "motion": "^14.5.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/poppins": "^5.3.0",
+    "bootstrap-icons": "^1.13.2",
+    "chrome-launcher": "^1.2.0",
+    "lighthouse": "^13.5.0",
+    "lucide-static": "^1.61.0",
+    "playwright": "^1.64.1",
+    "sharp": "^0.35.5"
+  }
+}

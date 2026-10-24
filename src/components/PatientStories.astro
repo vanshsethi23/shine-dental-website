@@ -1,0 +1,39 @@
+---
+/**
+ * "What our patients say": Google rating pill + scrolling real reviews.
+ * Used on the home page and the Results page (Credibility).
+ */
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import ReviewsWall from './ReviewsWall.astro';
+import { clinic } from '../data/clinic';
+import { getReviews } from '../lib/google-reviews';
+interface Props { tone?: 'paper' | 'white'; }
+const { tone = 'paper' } = Astro.props;
+const reviewSet = await getReviews();
+---
+  <section class:list={['section', { 'section--paper': tone === 'paper' }]} id="patient-stories" aria-labelledby="stories-title">
+    <div class="container">
+      <SectionHeading id="stories-title" align="center" eyebrow="Patient stories" title="What our patients say" intro="See what our patients have to say about us.">
+        <a class="rating-pill" href={reviewSet.profileUrl} target="_blank" rel="noopener" data-ev="click_review">
+          <span class="rating-pill__stars" style={`--fill:${(reviewSet.rating / 5) * 100}%`} aria-hidden="true">
+            <span class="rating-pill__row">{Array.from({ length: 5 }).map(() => <Icon name="star" size={20} />)}</span>
+            <span class="rating-pill__row rating-pill__row--on">{Array.from({ length: 5 }).map(() => <Icon name="star" size={20} />)}</span>
+          </span>
+          <span class="rating-pill__text">
+            <strong>{reviewSet.rating.toFixed(1)}/5 from Google Reviews</strong>
+            {reviewSet.reviewCount && <span>Based on {reviewSet.reviewCount} reviews on Google</span>}
+          </span>
+          <span class="sr-only"> (opens Google reviews in a new tab)</span>
+        </a>
+      </SectionHeading>
+      <div style="margin-top:var(--space-7)">
+        <ReviewsWall reviews={reviewSet.reviews} reviewsUrl={reviewSet.profileUrl} />
+      </div>
+      {reviewSet.source === 'google-places' && <p class="muted" style="margin-top:var(--space-3);font-size:14px;text-align:center">{reviewSet.liveReviews ? 'Rating, count and latest reviews from Google' : 'Rating and review count from Google'}</p>}
+      <div class="btn-row" style="margin-top:var(--space-6);justify-content:center">
+        <a class="btn btn--secondary" href={reviewSet.profileUrl} target="_blank" rel="noopener" data-ev="click_review"><Icon brand name="google" size={18} />Read all reviews on Google<span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="btn btn--secondary" href={clinic.google.reviewUrl} target="_blank" rel="noopener" data-ev="click_review"><Icon brand name="google" size={18} />Leave us a review<span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+  </section>

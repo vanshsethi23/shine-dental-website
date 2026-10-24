@@ -1,0 +1,80 @@
+---
+/**
+ * Before/after comparison. Without JS: the two photos stacked. With JS: a
+ * slider (pointer + touch drag, and a native range input for keyboard and
+ * screen readers). Before and after share one size, so the frame takes the
+ * pair's own aspect ratio and the two photos overlay exactly.
+ * Pattern adapted from the 21st.dev "Image Comparison Slider", rebuilt in
+ * vanilla JS with no auto-demo and no gradients, per the brand rules.
+ */
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import type { ResultCase } from '../data/results';
+import { treatmentBySlug } from '../data/treatments';
+interface Props { item: ResultCase; headingLevel?: 'h2' | 'h3'; sizes?: string; showTreatmentLink?: boolean; }
+const { item, headingLevel = 'h3', sizes = '(min-width: 1024px) 560px, 92vw', showTreatmentLink = true } = Astro.props;
+const H = headingLevel;
+const treatment = treatmentBySlug(item.treatmentSlug);
+const rangeId = `ba-${item.id}`;
+const ar = `${item.after.width} / ${item.after.height}`;
+const widths = [480, 800, 1200].filter((w) => w <= item.after.width);
+---
+<figure class="ba" data-ba data-treatment={item.treatmentSlug} style={`--ar:${ar}`}>
+  <div class="ba__frame" data-ba-frame>
+    <div class="ba__layer ba__layer--before">
+      <span class="badge ba__tag ba__tag--light">Before</span>
+      <Picture src={item.before} alt={`Before: ${item.title}`} formats={['avif', 'webp']} widths={widths} sizes={sizes}
+        class="ba__img" loading="lazy" decoding="async" draggable="false" />
+    </div>
+    <div class="ba__layer ba__layer--after">
+      <span class="badge ba__tag ba__tag--light">After</span>
+      <Picture src={item.after} alt={`After: ${item.title}`} formats={['avif', 'webp']} widths={widths} sizes={sizes}
+        class="ba__img" loading="lazy" decoding="async" draggable="false" />
+    </div>
+    <div class="ba__handle" aria-hidden="true"><span class="ba__knob"><Icon name="chevrons-left-right" size={20} /></span></div>
+    <div class="ba__control">
+      <label class="sr-only" for={rangeId}>Compare before and after: {item.title}</label>
+      <input class="ba__range" id={rangeId} type="range" min="0" max="100" step="1" value="50" data-ba-range />
+    </div>
+  </div>
+  <figcaption class="stack" style="gap:4px">
+    <H class="ba__title">{item.title}</H>
+    {treatment && showTreatmentLink && <a href={`/treatments/${treatment.slug}/`} style="font-size:15px">{treatment.name}</a>}
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ba]').forEach((root) => {
+    const frame = root.querySelector<HTMLElement>('[data-ba-frame]');
+    const range = root.querySelector<HTMLInputElement>('[data-ba-range]');
+    if (!frame || !range) return;
+    root.classList.add('is-enhanced');
+    const set = (pct: number) => {
+      const v = Math.max(0, Math.min(100, Math.round(pct)));
+      frame.style.setProperty('--pos', v + '%');
+      range.value = String(v);
+      range.setAttribute('aria-valuetext', `${v}% before, ${100 - v}% after`);
+    };
+    set(50);
+    range.addEventListener('input', () => set(Number(range.value)));
+    let dragging = false;
+    const fromPointer = (e: PointerEvent) => {
+      const r = frame.getBoundingClientRect();
+      if (r.width > 0) set(((e.clientX - r.left) / r.width) * 100);
+    };
+    frame.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      dragging = true;
+      frame.setPointerCapture(e.pointerId);
+      fromPointer(e);
+    });
+    frame.addEventListener('pointermove', (e) => { if (dragging) fromPointer(e); });
+    const end = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      if (frame.hasPointerCapture(e.pointerId)) frame.releasePointerCapture(e.pointerId);
+    };
+    frame.addEventListener('pointerup', end);
+    frame.addEventListener('pointercancel', end);
+  });
+</script>

@@ -1,0 +1,110 @@
+---
+/** Sticky, opaque, 72px. Phone and "Book an appointment" always in view (bottom bar on mobile). */
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { primaryPhone, telHref } from '../data/clinic';
+import { navItems } from '../data/site';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="site-header" data-header>
+  <div class="container site-header__bar">
+    <Logo size={56} animate />
+    <nav class="nav" aria-label="Main">
+      <ul role="list">
+        {navItems.map((n, ni) => n.children ? (
+          <li class:list={['nav__drop', { 'nav__drop--narrow': n.children.length <= 4 }]} data-drop>
+            <a href={n.href} aria-current={isCurrent(n.href) || n.children.some((c) => !c.href.includes('#') && c.href !== '/' && path === c.href) ? 'page' : undefined}><span>{n.label}</span></a>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls={`nav-drop-${ni}`} data-drop-toggle hidden>
+              <Icon name="chevron-down" size={16} /><span class="sr-only">Show {n.label} links</span>
+            </button>
+            <div class="nav__panel" id={`nav-drop-${ni}`}>
+              <ul role="list" class="nav__list">
+                {n.children.map((c) => (
+                  <li><a href={c.href} aria-current={path === c.href && !c.href.includes('#') && c.href !== n.href ? 'page' : undefined}>
+                    <span class="nav__icon" aria-hidden="true"><Icon name={c.icon} size={18} /></span>{c.label}
+                  </a></li>
+                ))}
+              </ul>
+              {(n.allLabel || n.cta) && (
+                <div class="nav__foot">
+                  {n.cta && <p class="nav__cta-text">{n.cta.text}</p>}
+                  <div class="nav__foot-actions">
+                    {n.cta && <a class="btn btn--sm" href={n.cta.href}><Icon name="calendar-check" size={18} />{n.cta.label}</a>}
+                    {n.allLabel && <a class="nav__all" href={n.href}>{n.allLabel} <Icon name="arrow-right" size={16} /></a>}
+                  </div>
+                </div>
+              )}
+            </div>
+          </li>
+        ) : (
+          <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}><span>{n.label}</span></a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="header-phone" href={telHref(primaryPhone)} data-ev="click_call"><Icon name="phone" size={17} /><span><span class="sr-only">Call </span>{primaryPhone.display}</span></a>
+      <a class="btn btn--sm header-book" href="/contact/#book">Book an appointment</a>
+      <a class="btn header-book-sm" href="/contact/#book">Book<span class="sr-only"> an appointment</span></a>
+      <details class="menu" data-menu>
+        <summary aria-label="Menu"><Icon name="menu" size={20} class="menu__open" /><Icon name="x" size={20} class="menu__close" /><span aria-hidden="true">Menu</span></summary>
+        <div class="menu__panel">
+          <div class="container">
+            <nav aria-label="Mobile">
+              <ul role="list">
+                {navItems.map((n) => (
+                  <li>
+                    <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>
+                    {n.children && (
+                      <ul role="list" class="menu__sub" aria-label={n.label}>
+                        {n.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+                        {n.cta && <li class="menu__cta"><span>{n.cta.text}</span> <a href={n.cta.href}>{n.cta.label}</a></li>}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div class="menu__extra">
+              <a class="btn btn--block" href="/contact/#book"><Icon name="calendar-check" size={20} />Book an appointment</a>
+              <a class="btn btn--block btn--secondary tnum" href={telHref(primaryPhone)} data-ev="click_call"><Icon name="phone" size={20} />{primaryPhone.display}</a>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');
+  if (header) {
+    let ticking = false;
+    const update = () => { header.classList.toggle('is-scrolled', window.scrollY > 8); ticking = false; };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+  // Treatments dropdown: hover/focus opens it (CSS); the chevron button toggles it for
+  // touch and keyboard; Escape or clicking elsewhere closes it.
+  document.querySelectorAll<HTMLElement>('[data-drop]').forEach((drop) => {
+    const btn = drop.querySelector<HTMLButtonElement>('[data-drop-toggle]');
+    if (!btn) return;
+    btn.hidden = false;
+    const set = (open: boolean) => { drop.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', () => set(!drop.classList.contains('is-open')));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drop.classList.contains('is-open')) { set(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (!drop.contains(e.target as Node)) set(false); });
+    drop.addEventListener('focusout', (e) => { if (!drop.contains(e.relatedTarget as Node)) set(false); });
+  });
+  if (menu) {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
+    });
+    document.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { menu.open = false; }));
+  }
+</script>
